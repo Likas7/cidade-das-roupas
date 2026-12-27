@@ -62,6 +62,11 @@ window.Jogo = window.Jogo || {};
         window.Jogo.Runway.open();
       });
 
+      document.getElementById('btn-nav-trophies').addEventListener('click', () => {
+        closeMenu();
+        window.Jogo.Trophies.open();
+      });
+
       document.getElementById('btn-time-toggle').addEventListener('click', () => {
         const order = ['dia', 'tarde', 'noite'];
         const cur = window.Jogo.State.data.timeOfDay;
@@ -140,6 +145,9 @@ window.Jogo = window.Jogo || {};
 
       window.Jogo.Effects.installGlobalTapFX();
       window.Jogo.Effects.setWeather(window.Jogo.State.data.weather);
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
       this.syncMenus();
       this.render();
       setTimeout(() => window.Jogo.Effects.confetti(), 350);

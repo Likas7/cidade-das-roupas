@@ -215,6 +215,21 @@ window.Jogo = window.Jogo || {};
       }
     },
     confetti(x, y) {
+      if (typeof window.confetti === 'function') {
+        try {
+          window.confetti({
+            particleCount: 55,
+            spread: 75,
+            origin: {
+              x: x !== undefined ? x / window.innerWidth : 0.5,
+              y: y !== undefined ? y / window.innerHeight : 0.45,
+            },
+            colors: ['#F25C78', '#F7B731', '#3DB884', '#4DA6FF', '#7D5FFF', '#FF99C8'],
+            disableForReducedMotion: true,
+          });
+          return;
+        } catch (e) {}
+      }
       const cx = x !== undefined ? x : window.innerWidth / 2;
       const cy = y !== undefined ? y : window.innerHeight * 0.35;
       spawnBurst(cx, cy, 40, {

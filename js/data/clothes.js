@@ -97,6 +97,8 @@ window.Jogo.Data.CLOTHES = {
     { id: 'asas_arcoiris', label: 'Asas Arco-íris' },
     { id: 'capa_heroina', label: 'Capa Heroína' },
     { id: 'oculos_estrela', label: 'Óculos Estrela' },
+    { id: 'oculos_coracao', label: 'Óculos Coração' },
+    { id: 'fone_ouvido', label: 'Fone Musical' },
     { id: 'oculos_redondo', label: 'Óculos Redondo' },
     { id: 'oculos_sol', label: 'Óculos de Sol' },
     { id: 'mochila', label: 'Mochila' },

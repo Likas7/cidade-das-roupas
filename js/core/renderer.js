@@ -211,7 +211,7 @@ window.Jogo = window.Jogo || {};
     } else if (expr === 'fofo') {
       mouth = `<path d="M90,101 Q95,107 100,101 Q105,107 110,101" fill="none" stroke="#7A2E47" stroke-width="3" stroke-linecap="round"/>`;
     }
-    return `${blush}${leftEye}${rightEye}${mouth}`;
+    return `${blush}<g class="char-eyes-blink">${leftEye}${rightEye}</g>${mouth}`;
   }
 
   function renderBackAccessory(accId, color) {
@@ -456,6 +456,13 @@ window.Jogo = window.Jogo || {};
         return `<g fill="#2D2645" stroke="${color}" stroke-width="3.5"><rect x="66" y="72" width="29" height="20" rx="8"/><rect x="105" y="72" width="29" height="20" rx="8"/><line x1="95" y1="80" x2="105" y2="80"/></g>`;
       case 'oculos_estrela':
         return `<g fill="#F7B731" stroke="#2B2438" stroke-width="2.2"><text x="81" y="92" text-anchor="middle" font-size="28">★</text><text x="119" y="92" text-anchor="middle" font-size="28">★</text><line x1="92" y1="82" x2="108" y2="82" stroke="#2B2438" stroke-width="3"/></g>`;
+      case 'oculos_coracao':
+        return `<g fill="#F25C78" stroke="#2B2438" stroke-width="2.2"><text x="81" y="92" text-anchor="middle" font-size="26">♥</text><text x="119" y="92" text-anchor="middle" font-size="26">♥</text><line x1="92" y1="82" x2="108" y2="82" stroke="#2B2438" stroke-width="3"/></g>`;
+      case 'fone_ouvido':
+        return `
+          <path d="M52,82 C52,22 148,22 148,82" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round"/>
+          <rect x="42" y="68" width="16" height="30" rx="8" fill="${color}" stroke="#2B2438" stroke-width="2.5"/>
+          <rect x="142" y="68" width="16" height="30" rx="8" fill="${color}" stroke="#2B2438" stroke-width="2.5"/>`;
       case 'colar_perola':
         return `<g fill="${color}" stroke="#D8DCE6" stroke-width="1.2"><circle cx="82" cy="128" r="4"/><circle cx="91" cy="133" r="4"/><circle cx="100" cy="135" r="4.5"/><circle cx="109" cy="133" r="4"/><circle cx="118" cy="128" r="4"/></g>`;
       case 'cachecol':

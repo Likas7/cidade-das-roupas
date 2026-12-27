@@ -105,43 +105,45 @@ window.Jogo.Views = window.Jogo.Views || {};
 
       case 'restaurante':
         return `${baseWindow}
-          <rect width="1200" height="700" fill="#FFF1E6"/>
-          <rect y="465" width="1200" height="235" fill="#C1121F"/>
-          <path d="M0,0 L160,0 L90,465 L0,465 Z" fill="#9B2226"/>
-          <path d="M1200,0 L1040,0 L1110,465 L1200,465 Z" fill="#9B2226"/>
-          <line x1="600" y1="0" x2="600" y2="75" stroke="#D4AF37" stroke-width="8"/>
-          <ellipse cx="600" cy="95" rx="95" ry="26" fill="#FFD166" stroke="#D4AF37" stroke-width="6"/>
-          <text x="600" y="108" text-anchor="middle" font-size="38">✨ ✨ ✨</text>
-          <rect x="200" y="350" width="210" height="125" rx="18" fill="#FFFFFF" stroke="#D4AF37" stroke-width="6"/>
-          <text x="305" y="346" text-anchor="middle" font-size="54">🍝</text>
-          <rect x="790" y="350" width="210" height="125" rx="18" fill="#FFFFFF" stroke="#D4AF37" stroke-width="6"/>
-          <text x="895" y="346" text-anchor="middle" font-size="54">🍰</text>
-          <rect x="490" y="320" width="220" height="150" rx="18" fill="#FFFFFF" stroke="#D4AF37" stroke-width="6"/>
-          <text x="600" y="315" text-anchor="middle" font-size="58">🕯️ 🥂</text>`;
+          <rect width="1200" height="700" fill="#FFF3E4"/>
+          <rect y="465" width="1200" height="235" fill="#B82936"/>
+          ${baseboard}
+          <path d="M0,0 L165,0 L95,465 L0,465 Z" fill="#8C1D28" stroke="#2B2438" stroke-width="5"/>
+          <path d="M1200,0 L1035,0 L1105,465 L1200,465 Z" fill="#8C1D28" stroke="#2B2438" stroke-width="5"/>
+          <line x1="600" y1="0" x2="600" y2="75" stroke="#2B2438" stroke-width="6"/>
+          <ellipse cx="600" cy="95" rx="100" ry="26" fill="#F7B731" stroke="#2B2438" stroke-width="5"/>
+          <circle cx="535" cy="95" r="10" fill="#FFF8EE" stroke="#2B2438" stroke-width="3"/>
+          <circle cx="600" cy="95" r="12" fill="#FFF8EE" stroke="#2B2438" stroke-width="3"/>
+          <circle cx="665" cy="95" r="10" fill="#FFF8EE" stroke="#2B2438" stroke-width="3"/>
+          <rect x="200" y="350" width="210" height="125" rx="18" fill="#FFF8EE" stroke="#2B2438" stroke-width="5"/>
+          <rect x="790" y="350" width="210" height="125" rx="18" fill="#FFF8EE" stroke="#2B2438" stroke-width="5"/>
+          <rect x="490" y="320" width="220" height="150" rx="18" fill="#FFF8EE" stroke="#2B2438" stroke-width="5"/>
+          <ellipse cx="600" cy="312" rx="44" ry="12" fill="#F7B731" stroke="#2B2438" stroke-width="4"/>`;
 
       case 'medico1':
         return `${baseWindow}
           <rect width="1200" height="700" fill="#E6FAF7"/>
-          <rect y="465" width="1200" height="235" fill="#B8F0E8"/>
-          <circle cx="600" cy="140" r="64" fill="#FFFFFF" stroke="#2EC4B6" stroke-width="10"/>
-          <text x="600" y="164" text-anchor="middle" font-size="72" fill="#E63946">✚</text>
-          <rect x="140" y="355" width="320" height="110" rx="22" fill="#FFFFFF" stroke="#2EC4B6" stroke-width="8"/>
-          <rect x="155" y="330" width="75" height="36" rx="12" fill="#A8DADC"/>
-          <rect x="820" y="210" width="220" height="255" rx="18" fill="#FFFFFF" stroke="#2EC4B6" stroke-width="8"/>
-          <text x="930" y="305" text-anchor="middle" font-size="60">🩺</text>
-          <text x="930" y="400" text-anchor="middle" font-size="56">🩹</text>`;
+          <rect y="465" width="1200" height="235" fill="#B8EDE5"/>
+          ${baseboard}
+          <circle cx="600" cy="140" r="64" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <rect x="586" y="102" width="28" height="76" rx="6" fill="#E63946"/>
+          <rect x="562" y="126" width="76" height="28" rx="6" fill="#E63946"/>
+          <rect x="140" y="355" width="320" height="110" rx="22" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <rect x="155" y="330" width="78" height="36" rx="12" fill="#A8DADC" stroke="#2B2438" stroke-width="4"/>
+          <rect x="820" y="210" width="220" height="255" rx="18" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <path d="M850,290 L895,290 L912,250 L934,325 L954,290 L1010,290" fill="none" stroke="#E63946" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
 
       case 'medico2':
         return `${baseWindow}
           <rect width="1200" height="700" fill="#E8F6FF"/>
-          <rect y="465" width="1200" height="235" fill="#C4E6FF"/>
-          <rect x="440" y="75" width="320" height="120" rx="28" fill="#FFFFFF" stroke="#48BFE3" stroke-width="8"/>
-          <text x="600" y="152" text-anchor="middle" font-size="56">⭐ 🏥 ⭐</text>
-          <rect x="740" y="355" width="320" height="110" rx="22" fill="#FFFFFF" stroke="#48BFE3" stroke-width="8"/>
-          <rect x="970" y="330" width="75" height="36" rx="12" fill="#90E0EF"/>
-          <rect x="140" y="220" width="220" height="245" rx="18" fill="#FFFFFF" stroke="#48BFE3" stroke-width="8"/>
-          <text x="250" y="315" text-anchor="middle" font-size="60">💊</text>
-          <text x="250" y="405" text-anchor="middle" font-size="56">🌡️</text>`;
+          <rect y="465" width="1200" height="235" fill="#C2E4FF"/>
+          ${baseboard}
+          <rect x="440" y="75" width="320" height="110" rx="24" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <text x="600" y="148" text-anchor="middle" font-size="48" font-weight="800" fill="#2B2438">★ CLÍNICA ★</text>
+          <rect x="740" y="355" width="320" height="110" rx="22" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <rect x="970" y="330" width="75" height="36" rx="12" fill="#90E0EF" stroke="#2B2438" stroke-width="4"/>
+          <rect x="140" y="220" width="220" height="245" rx="18" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <circle cx="250" cy="340" r="44" fill="#4DA6FF" stroke="#2B2438" stroke-width="5"/>`;
 
       case 'sapatos':
         return `${baseWindow}

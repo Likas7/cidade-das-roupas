@@ -120,6 +120,7 @@ window.Jogo.Views = window.Jogo.Views || {};
   const Arcade = {
     playerCount: 1,
     selectedCategory: 'all',
+    searchQuery: '',
     playerCharIds: ['alice', 'rafaela', 'felipe', 'isabela'],
     activeGame: null,
     session: null,
@@ -170,7 +171,9 @@ window.Jogo.Views = window.Jogo.Views || {};
         { id: 'favs', label: `Favoritos (${favs.length})`, emoji: '❤️' },
       ];
 
+      const q = (this.searchQuery || '').trim().toLowerCase();
       const games = window.Jogo.Data.MINIGAMES.filter((g) => {
+        if (q && !g.title.toLowerCase().includes(q)) return false;
         if (this.selectedCategory === 'all') return true;
         if (this.selectedCategory === 'favs') return favs.includes(g.id);
         return g.cat === this.selectedCategory;
@@ -237,7 +240,10 @@ window.Jogo.Views = window.Jogo.Views || {};
             </div>
           </div>
 
-          <div class="tabs-row arcade-cats">${catsHtml}</div>
+          <div class="arcade-search-row">
+            <input type="text" id="arcade-search-input" class="arcade-search-input" value="${this.searchQuery}" placeholder="🔍 Buscar entre os 56 jogos (ex.: pet, corrida, velha, sorvete)..." />
+            <div class="tabs-row arcade-cats">${catsHtml}</div>
+          </div>
 
           <div class="arcade-grid">
             ${gamesHtml}
@@ -272,6 +278,20 @@ window.Jogo.Views = window.Jogo.Views || {};
           this.renderHub(container, app);
         });
       });
+
+      const searchInput = container.querySelector('#arcade-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          this.searchQuery = searchInput.value;
+          const pos = searchInput.selectionStart;
+          this.renderHub(container, app);
+          const fresh = container.querySelector('#arcade-search-input');
+          if (fresh) {
+            fresh.focus();
+            fresh.setSelectionRange(pos, pos);
+          }
+        });
+      }
 
       container.querySelectorAll('[data-arcade-cat]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -363,6 +383,8 @@ window.Jogo.Views = window.Jogo.Views || {};
       window.Jogo.Effects.confetti();
       const ranked = this.session.players.slice().sort((a, b) => b.score - a.score);
       const topScore = ranked[0] ? ranked[0].score : 0;
+      const prevBest = (window.Jogo.State.data.arcadeScores[this.activeGame.id] || { best: 0 }).best;
+      const isNewRecord = topScore > 0 && topScore > prevBest;
       const earnedStars = window.Jogo.State.recordArcadeScore(this.activeGame.id, topScore);
       const coinReward = 15 + earnedStars * 10;
       window.Jogo.State.addCoins(coinReward);
@@ -385,6 +407,7 @@ window.Jogo.Views = window.Jogo.Views || {};
         <div class="arcade-play-wrap">
           <div class="arcade-podium pop-in">
             <div class="podium-stars-big">${'⭐'.repeat(earnedStars)}${'☆'.repeat(3 - earnedStars)}</div>
+            ${isNewRecord ? `<div class="new-record-pill">👑 NOVO RECORDE!</div>` : ''}
             <div class="coin-reward-pill">+${coinReward} 🪙 moedinhas ganhas!</div>
             <h2>${this.activeGame.emoji} ${this.activeGame.title}</h2>
             <div class="podium-list">${rows}</div>

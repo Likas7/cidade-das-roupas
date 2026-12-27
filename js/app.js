@@ -45,6 +45,12 @@ window.Jogo = window.Jogo || {};
         this.openCreator();
       });
 
+      document.getElementById('btn-nav-arcade').addEventListener('click', () => {
+        window.Jogo.Audio.sparkle();
+        closeMenu();
+        this.openArcade();
+      });
+
       document.getElementById('btn-time-toggle').addEventListener('click', () => {
         const order = ['dia', 'tarde', 'noite'];
         const cur = window.Jogo.State.data.timeOfDay;
@@ -187,7 +193,17 @@ window.Jogo = window.Jogo || {};
     },
 
     openCreator() {
+      if (window.Jogo.Views.ArcadeView) window.Jogo.Views.ArcadeView.cleanup();
       window.Jogo.State.data.view = 'creator';
+      this.render();
+    },
+
+    openArcade() {
+      window.Jogo.State.data.view = 'arcade';
+      if (window.Jogo.Views.ArcadeView) {
+        window.Jogo.Views.ArcadeView.activeGame = null;
+        window.Jogo.Views.ArcadeView.session = null;
+      }
       this.render();
     },
 
@@ -206,6 +222,8 @@ window.Jogo = window.Jogo || {};
         this.titleEl.textContent = '👗 Depósito';
       } else if (s.view === 'creator') {
         this.titleEl.textContent = '🎨 Criar';
+      } else if (s.view === 'arcade') {
+        this.titleEl.textContent = '🎮 52 Minijogos';
       } else {
         const place = window.Jogo.State.getPlaceById(s.currentPlaceId);
         this.titleEl.textContent = place ? `${place.emoji} ${place.name}` : 'Cidade';
@@ -301,8 +319,12 @@ window.Jogo = window.Jogo || {};
       } else if (s.view === 'wardrobe') {
         window.Jogo.Views.WardrobeView.render(this.stageEl, this);
       } else if (s.view === 'creator') {
+        if (window.Jogo.Views.ArcadeView) window.Jogo.Views.ArcadeView.cleanup();
         window.Jogo.Views.CreatorView.render(this.stageEl, this);
+      } else if (s.view === 'arcade') {
+        window.Jogo.Views.ArcadeView.render(this.stageEl, this);
       } else {
+        if (window.Jogo.Views.ArcadeView) window.Jogo.Views.ArcadeView.cleanup();
         const place = window.Jogo.State.getPlaceById(s.currentPlaceId);
         if (place) {
           window.Jogo.Views.SceneView.render(this.stageEl, this, place);

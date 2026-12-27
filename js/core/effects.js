@@ -1,12 +1,12 @@
-/* Cidade das Roupas — Efeitos Visuais Animados (Canvas local 100% offline)
- * Confete, estrelinhas, brilhos mágicos e ondas ao clicar — deixa o jogo com cara de animação!
- */
+/* Cidade das Roupas — Efeitos Visuais Animados + Clima Vivo (Chuva, Neve, Arco-íris!) */
 window.Jogo = window.Jogo || {};
 
 (function () {
   let canvas = null;
   let ctx = null;
   let particles = [];
+  let weatherDrops = [];
+  let currentWeather = 'sol';
   let rafId = null;
 
   const COLORS = ['#FF5E9C', '#FFD166', '#2EC4B6', '#3B8EDB', '#9B5DE5', '#FF9F1C', '#FFFFFF'];
@@ -33,11 +33,99 @@ window.Jogo = window.Jogo || {};
     canvas.height = window.innerHeight;
   }
 
+  function initWeatherDrops(weather) {
+    weatherDrops = [];
+    if (!canvas) return;
+    if (weather === 'chuva') {
+      for (let i = 0; i < 65; i++) {
+        weatherDrops.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 14 + Math.random() * 14,
+          vy: 9 + Math.random() * 6,
+        });
+      }
+    } else if (weather === 'neve') {
+      for (let i = 0; i < 55; i++) {
+        weatherDrops.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 2.5 + Math.random() * 4.5,
+          vy: 1.1 + Math.random() * 1.6,
+          drift: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+  }
+
+  function drawRainbow() {
+    if (!ctx || !canvas) return;
+    const cx = canvas.width * 0.5;
+    const cy = canvas.height * 0.62;
+    const baseR = Math.min(canvas.width, canvas.height) * 0.52;
+    const bands = ['#FF595E', '#FF924C', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93'];
+    ctx.save();
+    ctx.globalAlpha = 0.24;
+    bands.forEach((col, i) => {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(40, baseR - i * 14), Math.PI, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function drawWeather() {
+    if (!ctx || !canvas) return;
+    if (currentWeather === 'arcoiris') {
+      drawRainbow();
+      return;
+    }
+    if (currentWeather === 'chuva') {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(110, 190, 255, 0.62)';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      for (const d of weatherDrops) {
+        d.y += d.vy;
+        d.x -= 1.8;
+        if (d.y > canvas.height) {
+          d.y = -20;
+          d.x = Math.random() * (canvas.width + 80);
+        }
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x - 3, d.y + d.len);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (currentWeather === 'neve') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      for (const d of weatherDrops) {
+        d.y += d.vy;
+        d.drift += 0.03;
+        d.x += Math.sin(d.drift) * 0.9;
+        if (d.y > canvas.height) {
+          d.y = -12;
+          d.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
   function startLoop() {
     if (rafId) return;
     function tick() {
       if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawWeather();
+
       const next = [];
       for (const p of particles) {
         p.x += p.vx;
@@ -57,7 +145,7 @@ window.Jogo = window.Jogo || {};
           ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
         } else if (p.shape === 'star') {
           ctx.fillStyle = p.color;
-          ctx.font = `${Math.round(p.size * 1.9)}px serif`;
+          ctx.font = `${Math.round(p.size * 2)}px serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(p.glyph || '✦', 0, 0);
@@ -79,7 +167,7 @@ window.Jogo = window.Jogo || {};
         next.push(p);
       }
       particles = next;
-      if (particles.length > 0) {
+      if (particles.length > 0 || currentWeather !== 'sol') {
         rafId = requestAnimationFrame(tick);
       } else {
         rafId = null;
@@ -116,10 +204,20 @@ window.Jogo = window.Jogo || {};
   }
 
   window.Jogo.Effects = {
+    setWeather(weather) {
+      ensureCanvas();
+      currentWeather = weather || 'sol';
+      initWeatherDrops(currentWeather);
+      if (currentWeather !== 'sol') {
+        startLoop();
+      } else if (ctx && canvas && particles.length === 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    },
     confetti(x, y) {
       const cx = x !== undefined ? x : window.innerWidth / 2;
       const cy = y !== undefined ? y : window.innerHeight * 0.35;
-      spawnBurst(cx, cy, 38, {
+      spawnBurst(cx, cy, 40, {
         speed: 8,
         lift: 4.5,
         gravity: 0.2,
@@ -138,6 +236,18 @@ window.Jogo = window.Jogo || {};
         size: 10,
         shapes: ['star', 'circle'],
         glyphs: ['✨', '⭐', '💫'],
+      });
+    },
+    hearts(x, y) {
+      const cx = x !== undefined ? x : window.innerWidth / 2;
+      const cy = y !== undefined ? y : window.innerHeight * 0.45;
+      spawnBurst(cx, cy, 14, {
+        speed: 3.8,
+        lift: 3.2,
+        gravity: -0.02,
+        size: 11,
+        shapes: ['star'],
+        glyphs: ['💖', '💕', '💗', '✨'],
       });
     },
     tapRipple(x, y) {

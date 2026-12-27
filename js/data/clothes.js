@@ -1,6 +1,4 @@
-/* Cidade das Roupas — Catálogo do Depósito de Roupas e Loja de Sapatos
- * Quer criar uma roupa nova? Basta adicionar um item na lista correspondente abaixo!
- */
+/* Cidade das Roupas — Catálogo Completo: Estampas, Profissões, Fantasias, Asas e Comidas! */
 window.Jogo = window.Jogo || {};
 window.Jogo.Data = window.Jogo.Data || {};
 
@@ -19,13 +17,23 @@ window.Jogo.Data.CLOTHES_COLORS = [
   { id: '#C68B59', label: 'Marrom' },
 ];
 
+window.Jogo.Data.CLOTHES_PATTERNS = [
+  { id: 'liso', label: 'Liso', emoji: '⬜' },
+  { id: 'listras', label: 'Listras', emoji: '🦓' },
+  { id: 'bolinhas', label: 'Bolinhas', emoji: '⚪' },
+  { id: 'coracoes', label: 'Corações', emoji: '💖' },
+  { id: 'estrelas', label: 'Estrelas', emoji: '⭐' },
+  { id: 'arcoiris', label: 'Arco-íris', emoji: '🌈' },
+  { id: 'tiedye', label: 'Tie-Dye', emoji: '🎨' },
+];
+
 window.Jogo.Data.WARDROBE_CATEGORIES = [
   { id: 'tops', label: 'Blusas', emoji: '👕' },
   { id: 'bottoms', label: 'Calças & Saias', emoji: '👖' },
-  { id: 'dresses', label: 'Vestidos', emoji: '👗' },
+  { id: 'dresses', label: 'Vestidos & Fantasias', emoji: '👗' },
   { id: 'shoes', label: 'Sapatos', emoji: '👟' },
-  { id: 'hats', label: 'Chapéus', emoji: '👑' },
-  { id: 'accessories', label: 'Acessórios', emoji: '🎒' },
+  { id: 'hats', label: 'Chapéus & Tiaras', emoji: '👑' },
+  { id: 'accessories', label: 'Asas & Acessórios', emoji: '🦋' },
 ];
 
 window.Jogo.Data.CLOTHES = {
@@ -50,8 +58,13 @@ window.Jogo.Data.CLOTHES = {
     { id: 'vestido_festa', label: 'Vestido Festa' },
     { id: 'vestido_poa', label: 'Vestido Bolinha' },
     { id: 'vestido_princesa', label: 'Princesa' },
+    { id: 'bailarina', label: 'Bailarina' },
+    { id: 'pijama', label: 'Pijama Fofo' },
     { id: 'macacao', label: 'Macacão' },
     { id: 'jaleco_medico', label: 'Jaleco Médico' },
+    { id: 'chef_roupa', label: 'Chef Chique' },
+    { id: 'astronauta', label: 'Astronauta' },
+    { id: 'policial', label: 'Policial' },
   ],
   shoes: [
     { id: 'none', label: 'Descalço' },
@@ -66,13 +79,20 @@ window.Jogo.Data.CLOTHES = {
     { id: 'none', label: 'Sem chapéu' },
     { id: 'laco', label: 'Laço' },
     { id: 'coroa', label: 'Coroa' },
-    { id: 'bone', label: 'Boné' },
+    { id: 'tiara_unicornio', label: 'Unicórnio' },
+    { id: 'orelha_coelho', label: 'Coelhinho' },
     { id: 'tiara_gatinho', label: 'Gatinho' },
+    { id: 'bone', label: 'Boné' },
     { id: 'gorro', label: 'Gorrinho' },
     { id: 'chapeu_chef', label: 'Chef Chique' },
+    { id: 'capacete_astro', label: 'Astronauta' },
+    { id: 'quepe_policia', label: 'Policial' },
   ],
   accessories: [
     { id: 'none', label: 'Nenhum' },
+    { id: 'asas_fada', label: 'Asas de Fada' },
+    { id: 'asas_borboleta', label: 'Asas Borboleta' },
+    { id: 'capa_heroina', label: 'Capa Heroína' },
     { id: 'oculos_redondo', label: 'Óculos Redondo' },
     { id: 'oculos_sol', label: 'Óculos de Sol' },
     { id: 'mochila', label: 'Mochila' },
@@ -83,15 +103,74 @@ window.Jogo.Data.CLOTHES = {
   ],
 };
 
-/* Itens que o personagem pode segurar na mão dentro da cidade */
 window.Jogo.Data.HAND_ITEMS = [
   { id: 'none', label: 'Nada', emoji: '✋' },
   { id: 'ursinho', label: 'Ursinho', emoji: '🧸' },
   { id: 'bola', label: 'Bola', emoji: '⚽' },
   { id: 'boneca', label: 'Boneca', emoji: '🪆' },
-  { id: 'suco', label: 'Suco Chique', emoji: '🧃' },
-  { id: 'bolo', label: 'Bolinho', emoji: '🧁' },
+  { id: 'suco', label: 'Suco Chique', emoji: '🧃', edible: true },
+  { id: 'bolo', label: 'Bolinho', emoji: '🧁', edible: true },
+  { id: 'pizza', label: 'Pizza', emoji: '🍕', edible: true },
+  { id: 'sorvete', label: 'Sorvete', emoji: '🍦', edible: true },
+  { id: 'pipoca', label: 'Pipoca', emoji: '🍿', edible: true },
   { id: 'curativo', label: 'Curativo', emoji: '🩹' },
   { id: 'varinha', label: 'Varinha', emoji: '🪄' },
   { id: 'sacola', label: 'Sacola', emoji: '🛍️' },
+  { id: 'balde', label: 'Baldinho', emoji: '🪣' },
+  { id: 'livro', label: 'Livrinho', emoji: '📘' },
+];
+
+window.Jogo.Data.FASHION_MISSIONS = [
+  {
+    id: 'restaurante_chique',
+    title: 'Jantar no Restaurante Chique!',
+    text: 'Vista um Vestido Festa, Princesa ou Sapatinho Chique!',
+    check: (o) => o.dress === 'vestido_festa' || o.dress === 'vestido_princesa' || o.shoes === 'salto_fofo' || o.hat === 'coroa',
+  },
+  {
+    id: 'dia_medico',
+    title: 'Dia de Médica(o)!',
+    text: 'Coloque o Jaleco Médico ou o Estetoscópio!',
+    check: (o) => o.dress === 'jaleco_medico' || o.accessory === 'estetoscopio',
+  },
+  {
+    id: 'fada_magica',
+    title: 'Fada ou Unicórnio Mágico!',
+    text: 'Use Asas de Fada, Asas Borboleta ou Tiara de Unicórnio!',
+    check: (o) => o.accessory === 'asas_fada' || o.accessory === 'asas_borboleta' || o.hat === 'tiara_unicornio',
+  },
+  {
+    id: 'festa_pijama',
+    title: 'Festa do Pijama!',
+    text: 'Vista o Pijama Fofo para a festa na Casa Azul!',
+    check: (o) => o.dress === 'pijama',
+  },
+  {
+    id: 'chef_estrelado',
+    title: 'Chef de Cozinha!',
+    text: 'Coloque a roupa de Chef Chique ou o Chapéu de Chef!',
+    check: (o) => o.dress === 'chef_roupa' || o.hat === 'chapeu_chef',
+  },
+  {
+    id: 'super_heroina',
+    title: 'Aventura de Heroína / Astronauta!',
+    text: 'Coloque a Capa Heroína ou a roupa de Astronauta!',
+    check: (o) => o.accessory === 'capa_heroina' || o.dress === 'astronauta' || o.hat === 'capacete_astro',
+  },
+  {
+    id: 'estampa_alegre',
+    title: 'Look Estampado!',
+    text: 'Escolha uma estampa (Bolinhas, Corações, Estrelas ou Arco-íris)!',
+    check: (o) => (o.topPattern && o.topPattern !== 'liso') || (o.dressPattern && o.dressPattern !== 'liso'),
+  },
+];
+
+window.Jogo.Data.SPEECH_PHRASES = [
+  'Oi, amigos! 👋',
+  'Que fome! 😋',
+  'Adorei sua roupa! 💖',
+  'Vamos brincar! 🎉',
+  'Que lugar chique! ✨',
+  'Estou ótimo(a)! ⭐',
+  'Que soninho... 😴',
 ];

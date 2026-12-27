@@ -27,7 +27,9 @@
         <button class="btn btn-teal" id="btn-nav-map">🗺️ Cidade</button>
         <button class="btn btn-primary" id="btn-nav-wardrobe">👗 Depósito</button>
         <button class="btn btn-purple" id="btn-nav-creator">🎨 Criar</button>
-        <button class="btn btn-yellow btn-icon" id="btn-time-toggle" title="Mudar dia / tarde / noite">☀️</button>
+        <button class="btn btn-yellow btn-icon" id="btn-time-toggle" title="Dia / Tarde / Noite">☀️</button>
+        <button class="btn btn-icon" id="btn-weather-toggle" title="Clima: Sol, Chuva, Neve, Arco-íris">🌤️</button>
+        <button class="btn btn-icon" id="btn-music-toggle" title="Ligar ou desligar musiquinha">🎶</button>
         <button class="btn btn-icon" id="btn-sound-toggle" title="Ligar ou desligar som">🔊</button>
       </div>
 
@@ -38,7 +40,9 @@
       <button class="btn btn-teal" data-proxy="btn-nav-map">🗺️ Cidade</button>
       <button class="btn btn-primary" data-proxy="btn-nav-wardrobe">👗 Depósito</button>
       <button class="btn btn-purple" data-proxy="btn-nav-creator">🎨 Criar</button>
-      <button class="btn btn-yellow" data-proxy="btn-time-toggle">☀️ Mudar céu</button>
+      <button class="btn btn-yellow" data-proxy="btn-time-toggle">☀️ Dia / Noite</button>
+      <button class="btn" data-proxy="btn-weather-toggle">🌈 Clima</button>
+      <button class="btn" data-proxy="btn-music-toggle">🎵 Musiquinha</button>
       <button class="btn" data-proxy="btn-sound-toggle">🔊 Som</button>
     </div>
 
@@ -48,22 +52,24 @@
       <button class="dock-toggle-btn" id="btn-dock-toggle" title="Minimizar ou mostrar amigos">
         <span id="dock-toggle-label">👥 Amigos ▾</span>
       </button>
-      <footer class="character-dock" id="character-dock" aria-label="Os 5 personagens"></footer>
+      <footer class="character-dock" id="character-dock" aria-label="Personagens"></footer>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Catálogos fáceis de editar -->
+  <!-- Catálogos -->
+  <script src="js/data/pets.js"></script>
   <script src="js/data/characters.js"></script>
   <script src="js/data/clothes.js"></script>
   <script src="js/data/places.js"></script>
 
-  <!-- Núcleo do jogo -->
+  <!-- Núcleo -->
   <script src="js/core/state.js"></script>
   <script src="js/core/audio.js"></script>
   <script src="js/core/effects.js"></script>
   <script src="js/core/renderer.js"></script>
+  <script src="js/core/photo.js"></script>
 
   <!-- Telas -->
   <script src="js/views/cityMap.js"></script>

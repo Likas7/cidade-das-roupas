@@ -1,5 +1,5 @@
-/* Cidade das Roupas — Catálogo dos 5 personagens humanos e opções do criador
- * Você pode editar facilmente os nomes, cores de pele, cabelos e expressões aqui!
+/* Cidade das Roupas — Catálogo dos 5 personagens humanos iniciais + opções do criador
+ * Agora com mais penteados, cores degradê/arco-íris e pets!
  */
 window.Jogo = window.Jogo || {};
 window.Jogo.Data = window.Jogo.Data || {};
@@ -23,6 +23,9 @@ window.Jogo.Data.HAIR_COLORS = [
   { id: 'roxo', label: 'Roxo', color: '#8E63CE' },
   { id: 'azul', label: 'Azul', color: '#4B9CE2' },
   { id: 'turquesa', label: 'Turquesa', color: '#2EB8AC' },
+  { id: 'degrade_rosa', label: 'Degradê Rosa', color: '#FF5E9C', gradient: ['#6C5CE7', '#FF5E9C', '#FFD166'] },
+  { id: 'degrade_azul', label: 'Degradê Sereia', color: '#4CC9F0', gradient: ['#3B8EDB', '#2EC4B6', '#B388EB'] },
+  { id: 'arcoiris', label: 'Arco-íris', color: '#FF5E9C', gradient: ['#FF5E9C', '#FFD166', '#2ECC71', '#3B8EDB', '#9B5DE5'] },
 ];
 
 window.Jogo.Data.EYE_COLORS = [
@@ -37,11 +40,15 @@ window.Jogo.Data.EYE_COLORS = [
 window.Jogo.Data.HAIR_STYLES = [
   { id: 'longo', label: 'Comprido' },
   { id: 'cacheado', label: 'Cacheado' },
+  { id: 'cachos_soltos', label: 'Cachos Soltos' },
+  { id: 'trancas', label: 'Tranças' },
+  { id: 'meio_preso', label: 'Meio Preso' },
+  { id: 'franja_lateral', label: 'Franja Lateral' },
   { id: 'curto', label: 'Curtinho' },
   { id: 'rabo', label: 'Rabo de cavalo' },
   { id: 'maria', label: 'Maria-chiquinha' },
   { id: 'coque', label: 'Coque' },
-  { id: 'franja', label: 'Chanel com franja' },
+  { id: 'franja', label: 'Chanel' },
   { id: 'topete', label: 'Topete' },
 ];
 
@@ -63,13 +70,17 @@ window.Jogo.Data.DEFAULT_CHARACTERS = [
     hairColor: 'loiro',
     eyeColor: 'azul',
     expression: 'feliz',
+    pet: 'gatinho',
+    bandaid: false,
     outfit: {
       top: 'camiseta_coracao',
       topColor: '#FF6B9D',
+      topPattern: 'liso',
       bottom: 'saia_rodada',
       bottomColor: '#8E63CE',
       dress: 'none',
       dressColor: '#FF6B9D',
+      dressPattern: 'liso',
       shoes: 'sapatilha',
       shoesColor: '#FF4D79',
       hat: 'laco',
@@ -87,13 +98,17 @@ window.Jogo.Data.DEFAULT_CHARACTERS = [
     hairColor: 'castanho',
     eyeColor: 'castanho',
     expression: 'rindo',
+    pet: 'cachorrinho',
+    bandaid: false,
     outfit: {
       top: 'jaqueta',
       topColor: '#2EC4B6',
+      topPattern: 'liso',
       bottom: 'jeans',
       bottomColor: '#3B82C4',
       dress: 'none',
       dressColor: '#2EC4B6',
+      dressPattern: 'liso',
       shoes: 'tenis',
       shoesColor: '#FF6B6B',
       hat: 'none',
@@ -111,13 +126,17 @@ window.Jogo.Data.DEFAULT_CHARACTERS = [
     hairColor: 'preto',
     eyeColor: 'verde',
     expression: 'piscando',
+    pet: 'passarinho',
+    bandaid: false,
     outfit: {
       top: 'moletom',
       topColor: '#3B8EDB',
+      topPattern: 'liso',
       bottom: 'shorts',
       bottomColor: '#F4A261',
       dress: 'none',
       dressColor: '#3B8EDB',
+      dressPattern: 'liso',
       shoes: 'tenis_esporte',
       shoesColor: '#2ECC71',
       hat: 'bone',
@@ -135,13 +154,17 @@ window.Jogo.Data.DEFAULT_CHARACTERS = [
     hairColor: 'preto',
     eyeColor: 'mel',
     expression: 'fofo',
+    pet: 'coelhinho',
+    bandaid: false,
     outfit: {
       top: 'camiseta',
       topColor: '#FF9F1C',
+      topPattern: 'liso',
       bottom: 'none',
       bottomColor: '#FF9F1C',
       dress: 'vestido_festa',
       dressColor: '#FF5E9C',
+      dressPattern: 'estrelas',
       shoes: 'salto_fofo',
       shoesColor: '#FFD166',
       hat: 'coroa',
@@ -159,13 +182,17 @@ window.Jogo.Data.DEFAULT_CHARACTERS = [
     hairColor: 'ruivo',
     eyeColor: 'verde',
     expression: 'feliz',
+    pet: 'unicornio',
+    bandaid: false,
     outfit: {
       top: 'blusa_listras',
       topColor: '#9B5DE5',
+      topPattern: 'liso',
       bottom: 'calca_colorida',
       bottomColor: '#00BBF9',
       dress: 'none',
       dressColor: '#9B5DE5',
+      dressPattern: 'liso',
       shoes: 'bota',
       shoesColor: '#FF70A6',
       hat: 'tiara_gatinho',

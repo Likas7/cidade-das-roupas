@@ -1,4 +1,4 @@
-/* Cidade das Roupas — Controlador Principal */
+/* Cidade das Roupas — Controlador Principal (Clima, Música, Novos Amigos, Retrato & Paisagem!) */
 window.Jogo = window.Jogo || {};
 
 (function () {
@@ -14,10 +14,11 @@ window.Jogo = window.Jogo || {};
       this.titleEl = document.getElementById('topbar-title');
       this.toastEl = document.getElementById('toast');
 
+      const isCompact = window.innerWidth <= 820 || window.innerHeight <= 520;
       this.ui = {
         mobileMenuOpen: false,
-        dockCollapsed: window.innerWidth <= 720,
-        itemsOpen: window.innerWidth > 720,
+        dockCollapsed: isCompact,
+        itemsOpen: !isCompact,
         closetCollapsed: false,
       };
 
@@ -57,6 +58,36 @@ window.Jogo = window.Jogo || {};
         this.render();
       });
 
+      document.getElementById('btn-weather-toggle').addEventListener('click', () => {
+        const order = ['sol', 'chuva', 'neve', 'arcoiris'];
+        const cur = window.Jogo.State.data.weather || 'sol';
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        window.Jogo.State.data.weather = next;
+        window.Jogo.State.save();
+        window.Jogo.Effects.setWeather(next);
+        window.Jogo.Audio.sparkle();
+        const names = {
+          sol: 'Céu limpo! 🌤️',
+          chuva: 'Chuvinha gostosa! 🌧️',
+          neve: 'Nevando! ❄️',
+          arcoiris: 'Arco-íris mágico! 🌈',
+        };
+        this.toast(names[next]);
+        this.updateTopButtons();
+        closeMenu();
+      });
+
+      document.getElementById('btn-music-toggle').addEventListener('click', () => {
+        const next = !window.Jogo.State.data.musicOn;
+        window.Jogo.State.data.musicOn = next;
+        window.Jogo.State.save();
+        const place = window.Jogo.State.getPlaceById(window.Jogo.State.data.currentPlaceId);
+        window.Jogo.Audio.setMusic(place ? place.music : 'cozy', next);
+        this.updateTopButtons();
+        this.toast(next ? 'Musiquinha ligada! 🎵' : 'Musiquinha desligada');
+        closeMenu();
+      });
+
       document.getElementById('btn-sound-toggle').addEventListener('click', () => {
         const next = !window.Jogo.State.data.soundOn;
         window.Jogo.State.data.soundOn = next;
@@ -86,7 +117,12 @@ window.Jogo = window.Jogo || {};
         this.syncMenus();
       });
 
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => this.render(), 180);
+      });
+
       window.Jogo.Effects.installGlobalTapFX();
+      window.Jogo.Effects.setWeather(window.Jogo.State.data.weather);
       this.syncMenus();
       this.render();
       setTimeout(() => window.Jogo.Effects.confetti(), 350);
@@ -98,16 +134,13 @@ window.Jogo = window.Jogo || {};
         this.mobileMenuEl.setAttribute('aria-hidden', this.ui.mobileMenuOpen ? 'false' : 'true');
       }
       const menuBtn = document.getElementById('btn-mobile-menu');
-      if (menuBtn) {
-        menuBtn.textContent = this.ui.mobileMenuOpen ? '✕' : '☰';
-      }
-      if (this.dockWrapperEl) {
-        this.dockWrapperEl.classList.toggle('collapsed', !!this.ui.dockCollapsed);
-      }
+      if (menuBtn) menuBtn.textContent = this.ui.mobileMenuOpen ? '✕' : '☰';
+      if (this.dockWrapperEl) this.dockWrapperEl.classList.toggle('collapsed', !!this.ui.dockCollapsed);
       if (this.dockToggleLabelEl) {
+        const total = window.Jogo.State.data.characters.length;
         this.dockToggleLabelEl.textContent = this.ui.dockCollapsed
-          ? '👥 Amigos ▴'
-          : '👥 Amigos ▾';
+          ? `👥 Amigos (${total}) ▴`
+          : `👥 Amigos (${total}) ▾`;
       }
     },
 
@@ -118,12 +151,13 @@ window.Jogo = window.Jogo || {};
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         this.toastEl.classList.remove('show');
-      }, 2100);
+      }, 2200);
     },
 
     goToMap() {
       window.Jogo.State.data.view = 'map';
       window.Jogo.State.data.currentPlaceId = null;
+      if (window.Jogo.State.data.musicOn) window.Jogo.Audio.setMusic('sunny', true);
       this.render();
     },
 
@@ -131,9 +165,9 @@ window.Jogo = window.Jogo || {};
       const place = window.Jogo.State.getPlaceById(placeId);
       if (!place) return;
       window.Jogo.Audio.door();
+      if (window.Jogo.State.data.musicOn) window.Jogo.Audio.setMusic(place.music || 'cozy', true);
       if (place.type === 'wardrobe') {
         this.openWardrobe(place.defaultCategory || 'tops');
-        window.Jogo.Effects.sparkles(window.innerWidth / 2, window.innerHeight * 0.4);
         return;
       }
       window.Jogo.State.data.view = 'scene';
@@ -160,15 +194,18 @@ window.Jogo = window.Jogo || {};
     updateTopButtons() {
       const s = window.Jogo.State.data;
       const timeIcon = { dia: '☀️', tarde: '🌅', noite: '🌙' }[s.timeOfDay] || '☀️';
+      const weatherIcon = { sol: '🌤️', chuva: '🌧️', neve: '❄️', arcoiris: '🌈' }[s.weather] || '🌤️';
       document.getElementById('btn-time-toggle').textContent = timeIcon;
+      document.getElementById('btn-weather-toggle').textContent = weatherIcon;
+      document.getElementById('btn-music-toggle').textContent = s.musicOn ? '🎵' : '🎶';
       document.getElementById('btn-sound-toggle').textContent = s.soundOn ? '🔊' : '🔇';
 
       if (s.view === 'map') {
-        this.titleEl.textContent = '🗺️ Cidade (9 lugares)';
+        this.titleEl.textContent = `🗺️ Cidade (${window.Jogo.Data.PLACES.length})`;
       } else if (s.view === 'wardrobe') {
-        this.titleEl.textContent = '👗 Depósito de Roupas';
+        this.titleEl.textContent = '👗 Depósito';
       } else if (s.view === 'creator') {
-        this.titleEl.textContent = '🎨 Criar Personagem';
+        this.titleEl.textContent = '🎨 Criar';
       } else {
         const place = window.Jogo.State.getPlaceById(s.currentPlaceId);
         this.titleEl.textContent = place ? `${place.emoji} ${place.name}` : 'Cidade';
@@ -180,7 +217,7 @@ window.Jogo = window.Jogo || {};
       const chars = s.characters;
       const inSceneMode = s.view === 'scene' && s.currentPlaceId;
 
-      this.dockEl.innerHTML = chars
+      const charsHtml = chars
         .map((ch) => {
           const isSel = ch.id === s.selectedCharId;
           const inHere = inSceneMode && window.Jogo.State.isCharInPlace(ch.id, s.currentPlaceId);
@@ -188,7 +225,6 @@ window.Jogo = window.Jogo || {};
             <button
               class="dock-char ${isSel ? 'selected' : ''} ${inHere ? 'in-scene' : ''}"
               data-dock-char-id="${ch.id}"
-              title="${inSceneMode ? (inHere ? 'Clique para tirar ou selecionar ' : 'Clique para trazer ') + ch.name : 'Escolher ' + ch.name}"
             >
               <div class="dock-avatar">
                 ${window.Jogo.Renderer.renderCharacterSVG(ch, { avatarOnly: true })}
@@ -197,6 +233,31 @@ window.Jogo = window.Jogo || {};
             </button>`;
         })
         .join('');
+
+      const addBtnHtml =
+        chars.length < 12
+          ? `
+            <button class="dock-char dock-add-btn" id="btn-dock-add-char" title="Criar novo personagem">
+              <div class="dock-add-plus">➕</div>
+              <span class="dock-name">Novo</span>
+            </button>`
+          : '';
+
+      this.dockEl.innerHTML = charsHtml + addBtnHtml;
+      this.syncMenus();
+
+      const addBtn = this.dockEl.querySelector('#btn-dock-add-char');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          const created = window.Jogo.State.addCharacter();
+          if (created) {
+            window.Jogo.Audio.sparkle();
+            window.Jogo.Effects.confetti();
+            this.toast(`${created.name} chegou! Personalize agora! 🎨`);
+            this.openCreator();
+          }
+        });
+      }
 
       this.dockEl.querySelectorAll('[data-dock-char-id]').forEach((btn) => {
         btn.addEventListener('click', () => {

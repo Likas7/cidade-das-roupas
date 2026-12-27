@@ -1,8 +1,8 @@
-/* Cidade das Roupas — Estado do Jogo e Salvamento Local (localStorage) */
+/* Cidade das Roupas — Estado do Jogo, Novos Amigos, Casas Pintáveis, Clima e Missões */
 window.Jogo = window.Jogo || {};
 
 (function () {
-  const STORAGE_KEY = 'cidade_das_roupas_save_v1';
+  const STORAGE_KEY = 'cidade_das_roupas_save_v2';
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -11,56 +11,74 @@ window.Jogo = window.Jogo || {};
   function defaultPlacements() {
     return {
       casa1: [
-        { charId: 'alice', x: 32, y: 80 },
-        { charId: 'melissa', x: 64, y: 80 },
+        { charId: 'alice', x: 32, y: 80, facing: 1, pose: 'stand' },
+        { charId: 'melissa', x: 64, y: 80, facing: -1, pose: 'stand' },
       ],
-      casa2: [{ charId: 'rafaela', x: 48, y: 80 }],
+      casa2: [{ charId: 'rafaela', x: 48, y: 80, facing: 1, pose: 'stand' }],
       casa3: [],
-      loja_brinquedos: [{ charId: 'felipe', x: 50, y: 82 }],
-      restaurante: [{ charId: 'isabela', x: 50, y: 82 }],
-      medico1: [],
-      medico2: [],
-      loja_sapatos: [],
+      loja_brinquedos: [{ charId: 'felipe', x: 50, y: 82, facing: 1, pose: 'stand' }],
+      restaurante: [{ charId: 'isabela', x: 50, y: 82, facing: 1, pose: 'stand' }],
     };
   }
 
   function createInitialState() {
     return {
-      view: 'map', // 'map' | 'scene' | 'wardrobe' | 'creator'
+      view: 'map',
       currentPlaceId: null,
       selectedCharId: 'alice',
       wardrobeTab: 'tops',
-      timeOfDay: 'dia', // 'dia' | 'tarde' | 'noite'
+      timeOfDay: 'dia',
+      weather: 'sol', // 'sol' | 'chuva' | 'neve' | 'arcoiris'
       soundOn: true,
+      musicOn: false,
       characters: clone(window.Jogo.Data.DEFAULT_CHARACTERS),
       placements: defaultPlacements(),
       savedLooks: [],
+      houseColors: {},
+      missionsDone: 0,
+      activeMissionId: null,
+      speeches: {}, // { charId: { text, until } }
     };
+  }
+
+  function normalizeChar(ch) {
+    if (!ch.outfit) ch.outfit = {};
+    if (!ch.outfit.topPattern) ch.outfit.topPattern = 'liso';
+    if (!ch.outfit.dressPattern) ch.outfit.dressPattern = 'liso';
+    if (ch.pet === undefined) ch.pet = 'none';
+    if (ch.bandaid === undefined) ch.bandaid = false;
+    return ch;
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw =
+        localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem('cidade_das_roupas_save_v1');
       if (!raw) return createInitialState();
       const saved = JSON.parse(raw);
       const base = createInitialState();
-      if (Array.isArray(saved.characters) && saved.characters.length === 5) {
-        base.characters = saved.characters;
+      if (Array.isArray(saved.characters) && saved.characters.length >= 5) {
+        base.characters = saved.characters.map(normalizeChar);
       }
       if (saved.placements && typeof saved.placements === 'object') {
         base.placements = Object.assign(defaultPlacements(), saved.placements);
       }
-      if (Array.isArray(saved.savedLooks)) {
-        base.savedLooks = saved.savedLooks.slice(0, 12);
-      }
+      if (Array.isArray(saved.savedLooks)) base.savedLooks = saved.savedLooks.slice(0, 12);
+      if (saved.houseColors && typeof saved.houseColors === 'object') base.houseColors = saved.houseColors;
       if (typeof saved.soundOn === 'boolean') base.soundOn = saved.soundOn;
+      if (typeof saved.musicOn === 'boolean') base.musicOn = saved.musicOn;
       if (saved.timeOfDay) base.timeOfDay = saved.timeOfDay;
+      if (saved.weather) base.weather = saved.weather;
       if (saved.selectedCharId) base.selectedCharId = saved.selectedCharId;
+      if (typeof saved.missionsDone === 'number') base.missionsDone = saved.missionsDone;
       return base;
     } catch (e) {
       return createInitialState();
     }
   }
+
+  const EXTRA_NAMES = ['Sofia', 'Lucas', 'Laura', 'Pedro', 'Helena', 'Theo', 'Manu'];
 
   const State = {
     data: loadState(),
@@ -71,14 +89,16 @@ window.Jogo = window.Jogo || {};
           characters: this.data.characters,
           placements: this.data.placements,
           savedLooks: this.data.savedLooks,
+          houseColors: this.data.houseColors,
           soundOn: this.data.soundOn,
+          musicOn: this.data.musicOn,
           timeOfDay: this.data.timeOfDay,
+          weather: this.data.weather,
           selectedCharId: this.data.selectedCharId,
+          missionsDone: this.data.missionsDone,
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch (e) {
-        // Ignora se localStorage estiver cheio ou bloqueado
-      }
+      } catch (e) {}
     },
 
     getSelectedChar() {
@@ -94,6 +114,65 @@ window.Jogo = window.Jogo || {};
 
     getPlaceById(id) {
       return window.Jogo.Data.PLACES.find((p) => p.id === id);
+    },
+
+    addCharacter() {
+      if (this.data.characters.length >= 12) return null;
+      const D = window.Jogo.Data;
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const usedNames = this.data.characters.map((c) => c.name);
+      const name =
+        EXTRA_NAMES.find((n) => !usedNames.includes(n)) ||
+        `Amigo ${this.data.characters.length + 1}`;
+      const newChar = normalizeChar({
+        id: 'amigo_' + Date.now(),
+        name,
+        custom: true,
+        skin: pick(D.SKIN_TONES).id,
+        hairStyle: pick(D.HAIR_STYLES).id,
+        hairColor: pick(D.HAIR_COLORS).id,
+        eyeColor: pick(D.EYE_COLORS).id,
+        expression: 'feliz',
+        pet: pick(D.PETS).id,
+        bandaid: false,
+        outfit: {
+          top: pick(D.CLOTHES.tops).id,
+          topColor: pick(D.CLOTHES_COLORS).id,
+          topPattern: 'liso',
+          bottom: pick(D.CLOTHES.bottoms).id,
+          bottomColor: pick(D.CLOTHES_COLORS).id,
+          dress: 'none',
+          dressColor: pick(D.CLOTHES_COLORS).id,
+          dressPattern: 'liso',
+          shoes: pick(D.CLOTHES.shoes.filter((s) => s.id !== 'none')).id,
+          shoesColor: pick(D.CLOTHES_COLORS).id,
+          hat: 'none',
+          hatColor: '#FFD166',
+          accessory: 'none',
+          accessoryColor: '#FF5E9C',
+          handItem: 'none',
+        },
+      });
+      this.data.characters.push(newChar);
+      this.data.selectedCharId = newChar.id;
+      this.save();
+      return newChar;
+    },
+
+    removeCharacter(charId) {
+      const ch = this.getCharById(charId);
+      if (!ch || !ch.custom) return false;
+      this.data.characters = this.data.characters.filter((c) => c.id !== charId);
+      Object.keys(this.data.placements).forEach((pid) => {
+        this.data.placements[pid] = (this.data.placements[pid] || []).filter(
+          (p) => p.charId !== charId
+        );
+      });
+      if (this.data.selectedCharId === charId) {
+        this.data.selectedCharId = this.data.characters[0].id;
+      }
+      this.save();
+      return true;
     },
 
     getPlacements(placeId) {
@@ -113,7 +192,6 @@ window.Jogo = window.Jogo || {};
         this.save();
         return false;
       }
-      // Remove o personagem de outro lugar antes de levar para o lugar atual
       Object.keys(this.data.placements).forEach((pid) => {
         if (pid !== placeId) {
           this.data.placements[pid] = (this.data.placements[pid] || []).filter(
@@ -121,20 +199,71 @@ window.Jogo = window.Jogo || {};
           );
         }
       });
-      const offset = ((list.length * 17) % 52) - 26;
-      list.push({ charId, x: Math.max(16, Math.min(84, 50 + offset)), y: 80 });
+      const offset = ((list.length * 17) % 58) - 29;
+      list.push({
+        charId,
+        x: Math.max(14, Math.min(86, 50 + offset)),
+        y: 80,
+        facing: 1,
+        pose: 'stand',
+      });
       this.save();
       return true;
     },
 
-    moveCharInPlace(charId, placeId, x, y) {
+    bringAllToPlace(placeId) {
+      Object.keys(this.data.placements).forEach((pid) => {
+        this.data.placements[pid] = [];
+      });
+      const chars = this.data.characters;
+      const step = chars.length > 1 ? 74 / (chars.length - 1) : 0;
+      this.data.placements[placeId] = chars.map((ch, idx) => ({
+        charId: ch.id,
+        x: chars.length === 1 ? 50 : Math.round(13 + idx * step),
+        y: idx % 2 === 0 ? 80 : 84,
+        facing: idx < chars.length / 2 ? 1 : -1,
+        pose: 'stand',
+      }));
+      this.save();
+    },
+
+    moveCharInPlace(charId, placeId, x, y, facing, pose) {
       const list = this.getPlacements(placeId);
-      const entry = list.find((p) => p.charId === charId);
+      let entry = list.find((p) => p.charId === charId);
+      if (!entry) {
+        this.toggleCharInPlace(charId, placeId);
+        entry = this.getPlacements(placeId).find((p) => p.charId === charId);
+      }
       if (entry) {
         entry.x = Math.max(8, Math.min(92, x));
         entry.y = Math.max(40, Math.min(90, y));
+        if (facing) entry.facing = facing;
+        entry.pose = pose || 'stand';
         this.save();
       }
+    },
+
+    setHouseColor(placeId, wall, floor) {
+      this.data.houseColors[placeId] = { wall, floor };
+      this.save();
+    },
+
+    setSpeech(charId, text) {
+      if (!text) {
+        delete this.data.speeches[charId];
+        return;
+      }
+      this.data.speeches[charId] = { text, until: Date.now() + 5000 };
+    },
+
+    getSpeech(charId) {
+      const s = this.data.speeches[charId];
+      if (!s) return null;
+      if (Date.now() > s.until) {
+        delete this.data.speeches[charId];
+        return null;
+      }
+      return s.text;
     },
 
     saveCurrentLook(char) {
@@ -150,12 +279,7 @@ window.Jogo = window.Jogo || {};
     },
 
     applyLook(char, look) {
-      char.outfit = clone(look.outfit);
-      this.save();
-    },
-
-    resetAll() {
-      this.data = createInitialState();
+      char.outfit = Object.assign({ topPattern: 'liso', dressPattern: 'liso' }, clone(look.outfit));
       this.save();
     },
   };

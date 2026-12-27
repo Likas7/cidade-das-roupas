@@ -323,6 +323,128 @@ input {
   white-space: nowrap;
 }
 
+.dock-add-btn {
+  border: 3px dashed var(--purple);
+  background: #f5f0ff;
+}
+
+.dock-add-plus {
+  font-size: 1.7rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+/* ===== Modal de Foto ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 24, 58, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 95;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 26px;
+  border: 4px solid #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  width: min(640px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+
+.photo-frame {
+  position: relative;
+  border: 10px solid #ff5e9c;
+  border-radius: 22px;
+  padding: 20px 12px 14px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo-title-ribbon {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.photo-chars-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.photo-char-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.photo-char-slot svg {
+  width: 96px;
+  height: 136px;
+}
+
+.photo-char-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.frame-corner {
+  position: absolute;
+  font-size: 1.5rem;
+  pointer-events: none;
+}
+.c-tl { top: 6px; left: 8px; }
+.c-tr { top: 6px; right: 8px; }
+.c-bl { bottom: 6px; left: 8px; }
+.c-br { bottom: 6px; right: 8px; }
+
+.photo-sticker {
+  position: absolute;
+  font-size: 1.8rem;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.photo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 /* ===== Toast / Mensagem Alegre ===== */
 .toast {
   position: fixed;
@@ -453,5 +575,54 @@ input {
     font-size: 0.9rem;
     padding: 8px 16px;
     text-align: center;
+  }
+}
+
+/* ===== Modo Paisagem (Celular Deitado!) ===== */
+@media (orientation: landscape) and (max-height: 540px) {
+  :root {
+    --topbar-height: 46px;
+    --dock-height: 70px;
+  }
+
+  .topbar {
+    padding: 4px 10px;
+  }
+
+  #topbar-actions {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    min-width: 40px;
+    height: 36px;
+    font-size: 1.1rem;
+    padding: 0 8px;
+  }
+
+  .brand-pill {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+  }
+
+  .topbar-title {
+    font-size: 0.82rem;
+    padding: 3px 10px;
+  }
+
+  .dock-char {
+    width: 64px;
+    height: 62px;
+    border-radius: 14px;
+  }
+
+  .dock-avatar {
+    width: 36px;
+    height: 38px;
+  }
+
+  .dock-name {
+    font-size: 0.68rem;
   }
 }

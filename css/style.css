@@ -49,6 +49,20 @@ input {
   font-family: inherit;
 }
 
+.ui-svg-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+img.emoji {
+  height: 1.2em;
+  width: 1.2em;
+  margin: 0 0.06em;
+  vertical-align: -0.18em;
+  pointer-events: none;
+}
+
 #app {
   display: flex;
   flex-direction: column;

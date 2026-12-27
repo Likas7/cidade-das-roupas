@@ -1,5 +1,5 @@
 /* Cidade das Roupas — Service Worker para funcionar 100% offline no celular (PWA) */
-const CACHE_NAME = 'cidade-das-roupas-v5';
+const CACHE_NAME = 'cidade-das-roupas-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const ASSETS = [
   './js/data/clothes.js',
   './js/data/places.js',
   './js/data/minigames.js',
+  './js/core/icons.js',
   './js/core/state.js',
   './js/core/audio.js',
   './js/core/effects.js',

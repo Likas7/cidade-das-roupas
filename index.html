@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#ff5e9c" />
+  <meta name="theme-color" content="#f25c78" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Cidade Roupas" />
@@ -22,50 +22,54 @@
   <div id="app">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="brand-pill">✨ Cidade das Roupas</div>
-        <span class="topbar-title" id="topbar-title">🗺️ Cidade</span>
+        <div class="brand-pill" id="brand-pill">Cidade das Roupas</div>
+        <span class="topbar-title" id="topbar-title">Cidade</span>
       </div>
 
       <div class="topbar-right" id="topbar-actions">
-        <button class="btn btn-teal" id="btn-nav-map">🗺️ Cidade</button>
-        <button class="btn btn-primary" id="btn-nav-wardrobe">👗 Depósito</button>
-        <button class="btn btn-purple" id="btn-nav-creator">🎨 Criar</button>
-        <button class="btn btn-yellow" id="btn-nav-arcade">🎮 Jogos (60)</button>
-        <button class="btn btn-primary" id="btn-nav-gacha" title="Máquina de Surpresas">🎁 <span id="top-coins">100</span>🪙</button>
-        <button class="btn" id="btn-nav-kitchen" title="Cozinha Mágica">🍳</button>
-        <button class="btn" id="btn-nav-runway" title="Desfile de Moda">💃</button>
-        <button class="btn" id="btn-nav-trophies" title="Álbum de Troféus">🏆</button>
-        <button class="btn btn-yellow btn-icon" id="btn-time-toggle" title="Dia / Tarde / Noite">☀️</button>
-        <button class="btn btn-icon" id="btn-weather-toggle" title="Clima: Sol, Chuva, Neve, Arco-íris">🌤️</button>
-        <button class="btn btn-icon" id="btn-music-toggle" title="Ligar ou desligar musiquinha">🎶</button>
-        <button class="btn btn-icon" id="btn-sound-toggle" title="Ligar ou desligar som">🔊</button>
-        <button class="btn btn-icon" id="btn-fullscreen" title="Tela Cheia">⛶</button>
+        <button class="btn btn-teal" id="btn-nav-map"><span data-ui-icon="map"></span> Cidade</button>
+        <button class="btn btn-primary" id="btn-nav-wardrobe"><span data-ui-icon="hanger"></span> Roupas</button>
+        <button class="btn btn-purple" id="btn-nav-creator"><span data-ui-icon="palette"></span> Criar</button>
+        <button class="btn btn-yellow" id="btn-nav-arcade"><span data-ui-icon="gamepad"></span> Jogos</button>
+        <button class="btn" id="btn-nav-coloring" title="Foto para Colorir & Desenhar"><span data-ui-icon="coloring"></span> Colorir</button>
+        <button class="btn btn-primary" id="btn-nav-gacha" title="Máquina de Surpresas">
+          <span data-ui-icon="gift"></span> <span id="top-coins">100</span>
+        </button>
+        <button class="btn btn-icon" id="btn-nav-kitchen" title="Cozinha Mágica"><span data-ui-icon="kitchen"></span></button>
+        <button class="btn btn-icon" id="btn-nav-runway" title="Desfile de Moda"><span data-ui-icon="runway"></span></button>
+        <button class="btn btn-icon" id="btn-nav-trophies" title="Álbum de Troféus"><span data-ui-icon="trophy"></span></button>
+        <button class="btn btn-yellow btn-icon" id="btn-time-toggle" title="Dia / Tarde / Noite"></button>
+        <button class="btn btn-icon" id="btn-weather-toggle" title="Clima"></button>
+        <button class="btn btn-icon" id="btn-music-toggle" title="Musiquinha"></button>
+        <button class="btn btn-icon" id="btn-sound-toggle" title="Som"></button>
+        <button class="btn btn-icon" id="btn-fullscreen" title="Tela Cheia"><span data-ui-icon="fullscreen"></span></button>
       </div>
 
-      <button class="btn btn-purple btn-icon mobile-menu-btn" id="btn-mobile-menu" title="Abrir ou fechar menu">☰</button>
+      <button class="btn btn-purple btn-icon mobile-menu-btn" id="btn-mobile-menu" title="Abrir ou fechar menu"></button>
     </header>
 
     <div class="mobile-menu-drawer" id="mobile-menu-drawer" aria-hidden="true">
-      <button class="btn btn-teal" data-proxy="btn-nav-map">🗺️ Cidade</button>
-      <button class="btn btn-primary" data-proxy="btn-nav-wardrobe">👗 Depósito</button>
-      <button class="btn btn-purple" data-proxy="btn-nav-creator">🎨 Criar</button>
-      <button class="btn btn-yellow" data-proxy="btn-nav-arcade">🎮 Jogos (60)</button>
-      <button class="btn btn-primary" data-proxy="btn-nav-gacha">🎁 Surpresas 🪙</button>
-      <button class="btn" data-proxy="btn-nav-kitchen">🍳 Cozinha Mágica</button>
-      <button class="btn" data-proxy="btn-nav-runway">💃 Desfile de Moda</button>
-      <button class="btn" data-proxy="btn-nav-trophies">🏆 Troféus</button>
-      <button class="btn btn-yellow" data-proxy="btn-time-toggle">☀️ Dia / Noite</button>
-      <button class="btn" data-proxy="btn-weather-toggle">🌈 Clima</button>
-      <button class="btn" data-proxy="btn-music-toggle">🎵 Musiquinha</button>
-      <button class="btn" data-proxy="btn-sound-toggle">🔊 Som</button>
-      <button class="btn" data-proxy="btn-fullscreen">⛶ Tela Cheia</button>
+      <button class="btn btn-teal" data-proxy="btn-nav-map"><span data-ui-icon="map"></span> Cidade</button>
+      <button class="btn btn-primary" data-proxy="btn-nav-wardrobe"><span data-ui-icon="hanger"></span> Depósito</button>
+      <button class="btn btn-purple" data-proxy="btn-nav-creator"><span data-ui-icon="palette"></span> Criar</button>
+      <button class="btn btn-yellow" data-proxy="btn-nav-arcade"><span data-ui-icon="gamepad"></span> 60 Jogos</button>
+      <button class="btn" data-proxy="btn-nav-coloring"><span data-ui-icon="coloring"></span> Colorir Foto</button>
+      <button class="btn btn-primary" data-proxy="btn-nav-gacha"><span data-ui-icon="gift"></span> Surpresas</button>
+      <button class="btn" data-proxy="btn-nav-kitchen"><span data-ui-icon="kitchen"></span> Cozinha</button>
+      <button class="btn" data-proxy="btn-nav-runway"><span data-ui-icon="runway"></span> Desfile</button>
+      <button class="btn" data-proxy="btn-nav-trophies"><span data-ui-icon="trophy"></span> Troféus</button>
+      <button class="btn btn-yellow" data-proxy="btn-time-toggle"><span data-ui-icon="sun"></span> Dia / Noite</button>
+      <button class="btn" data-proxy="btn-weather-toggle"><span data-ui-icon="cloud"></span> Clima</button>
+      <button class="btn" data-proxy="btn-music-toggle"><span data-ui-icon="musicOn"></span> Música</button>
+      <button class="btn" data-proxy="btn-sound-toggle"><span data-ui-icon="soundOn"></span> Som</button>
+      <button class="btn" data-proxy="btn-fullscreen"><span data-ui-icon="fullscreen"></span> Tela Cheia</button>
     </div>
 
     <main class="main-stage" id="main-stage"></main>
 
     <div class="dock-wrapper" id="dock-wrapper">
       <button class="dock-toggle-btn" id="btn-dock-toggle" title="Minimizar ou mostrar amigos">
-        <span id="dock-toggle-label">👥 Amigos ▾</span>
+        <span id="dock-toggle-label">Amigos</span>
       </button>
       <footer class="character-dock" id="character-dock" aria-label="Personagens"></footer>
     </div>
@@ -81,6 +85,7 @@
   <script src="js/data/minigames.js"></script>
 
   <!-- Núcleo -->
+  <script src="js/core/icons.js"></script>
   <script src="js/core/state.js"></script>
   <script src="js/core/audio.js"></script>
   <script src="js/core/effects.js"></script>
@@ -91,8 +96,12 @@
   <script src="js/core/drawpad.js"></script>
   <script src="js/core/trophies.js"></script>
   <script src="js/core/kitchen.js"></script>
-  <!-- Open-source canvas-confetti (opcional com fallback offline automático) -->
+
+  <!-- Bibliotecas Open-Source (MIT / CC-BY) com fallback offline automático -->
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous" defer></script>
 
   <!-- Telas -->
   <script src="js/views/cityMap.js"></script>

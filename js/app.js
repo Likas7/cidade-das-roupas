@@ -22,6 +22,11 @@ window.Jogo = window.Jogo || {};
         closetCollapsed: false,
       };
 
+      // Injeta ícones vetoriais SVG (zero emoji nativo no HUD)
+      document.querySelectorAll('[data-ui-icon]').forEach((el) => {
+        el.innerHTML = window.Jogo.Icons.svg(el.dataset.uiIcon, 20);
+      });
+
       const closeMenu = () => {
         this.ui.mobileMenuOpen = false;
         this.syncMenus();
@@ -72,6 +77,14 @@ window.Jogo = window.Jogo || {};
         kitchenTopBtn.addEventListener('click', () => {
           closeMenu();
           window.Jogo.Kitchen.open();
+        });
+      }
+
+      const coloringTopBtn = document.getElementById('btn-nav-coloring');
+      if (coloringTopBtn) {
+        coloringTopBtn.addEventListener('click', () => {
+          closeMenu();
+          window.Jogo.DrawPad.open();
         });
       }
 
@@ -175,18 +188,17 @@ window.Jogo = window.Jogo || {};
     },
 
     syncMenus() {
+      const I = window.Jogo.Icons;
       if (this.mobileMenuEl) {
         this.mobileMenuEl.classList.toggle('open', !!this.ui.mobileMenuOpen);
         this.mobileMenuEl.setAttribute('aria-hidden', this.ui.mobileMenuOpen ? 'false' : 'true');
       }
       const menuBtn = document.getElementById('btn-mobile-menu');
-      if (menuBtn) menuBtn.textContent = this.ui.mobileMenuOpen ? '✕' : '☰';
+      if (menuBtn) menuBtn.innerHTML = I.svg(this.ui.mobileMenuOpen ? 'close' : 'menu', 22);
       if (this.dockWrapperEl) this.dockWrapperEl.classList.toggle('collapsed', !!this.ui.dockCollapsed);
       if (this.dockToggleLabelEl) {
         const total = window.Jogo.State.data.characters.length;
-        this.dockToggleLabelEl.textContent = this.ui.dockCollapsed
-          ? `👥 Amigos (${total}) ▴`
-          : `👥 Amigos (${total}) ▾`;
+        this.dockToggleLabelEl.innerHTML = `${I.svg('users', 18)} Amigos (${total}) ${this.ui.dockCollapsed ? '▴' : '▾'}`;
       }
     },
 
@@ -249,26 +261,26 @@ window.Jogo = window.Jogo || {};
 
     updateTopButtons() {
       const s = window.Jogo.State.data;
-      const timeIcon = { dia: '☀️', tarde: '🌅', noite: '🌙' }[s.timeOfDay] || '☀️';
-      const weatherIcon = { sol: '🌤️', chuva: '🌧️', neve: '❄️', arcoiris: '🌈' }[s.weather] || '🌤️';
-      document.getElementById('btn-time-toggle').textContent = timeIcon;
-      document.getElementById('btn-weather-toggle').textContent = weatherIcon;
-      document.getElementById('btn-music-toggle').textContent = s.musicOn ? '🎵' : '🎶';
-      document.getElementById('btn-sound-toggle').textContent = s.soundOn ? '🔊' : '🔇';
+      const I = window.Jogo.Icons;
+      const timeIconName = { dia: 'sun', tarde: 'sunset', noite: 'moon' }[s.timeOfDay] || 'sun';
+      document.getElementById('btn-time-toggle').innerHTML = I.svg(timeIconName, 21);
+      document.getElementById('btn-weather-toggle').innerHTML = I.svg('cloud', 21);
+      document.getElementById('btn-music-toggle').innerHTML = I.svg(s.musicOn ? 'musicOn' : 'musicOff', 21);
+      document.getElementById('btn-sound-toggle').innerHTML = I.svg(s.soundOn ? 'soundOn' : 'soundOff', 21);
       const coinsEl = document.getElementById('top-coins');
       if (coinsEl) coinsEl.textContent = s.coins || 0;
 
       if (s.view === 'map') {
-        this.titleEl.textContent = `🗺️ Cidade (${window.Jogo.Data.PLACES.length})`;
+        this.titleEl.textContent = `Cidade (${window.Jogo.Data.PLACES.length})`;
       } else if (s.view === 'wardrobe') {
-        this.titleEl.textContent = '👗 Depósito';
+        this.titleEl.textContent = 'Depósito de Roupas';
       } else if (s.view === 'creator') {
-        this.titleEl.textContent = '🎨 Criar';
+        this.titleEl.textContent = 'Criar Amigo';
       } else if (s.view === 'arcade') {
-        this.titleEl.textContent = `🎮 ${window.Jogo.Data.MINIGAMES.length} Minijogos`;
+        this.titleEl.textContent = `${window.Jogo.Data.MINIGAMES.length} Minijogos`;
       } else {
         const place = window.Jogo.State.getPlaceById(s.currentPlaceId);
-        this.titleEl.textContent = place ? `${place.emoji} ${place.name}` : 'Cidade';
+        this.titleEl.textContent = place ? place.name : 'Cidade';
       }
     },
 
@@ -376,6 +388,10 @@ window.Jogo = window.Jogo || {};
       }
 
       this.renderDock();
+      if (window.Jogo.Effects) {
+        window.Jogo.Effects.parseIcons(this.stageEl);
+        window.Jogo.Effects.springStage(this.stageEl);
+      }
     },
   };
 

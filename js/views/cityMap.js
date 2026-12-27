@@ -168,12 +168,25 @@ window.Jogo.Views = window.Jogo.Views || {};
 
       container.innerHTML = `
         <div class="city-map time-${state.timeOfDay}">
+          <svg class="city-rough-backdrop" id="city-rough-svg" viewBox="0 0 1200 760" preserveAspectRatio="none"></svg>
           <div class="map-hint">Escolha um dos ${places.length} lugares da cidade</div>
           <div class="map-buildings-layer">
             ${buildingsHtml}
           </div>
         </div>
       `;
+
+      // Desenha colinas, nuvens e trilha de pedrinhas com traço orgânico Rough.js!
+      const roughSvgEl = container.querySelector('#city-rough-svg');
+      if (roughSvgEl && typeof window.rough !== 'undefined') {
+        try {
+          const rs = window.rough.svg(roughSvgEl);
+          roughSvgEl.appendChild(rs.ellipse(190, 88, 130, 46, { fill: 'rgba(255,255,255,0.75)', fillStyle: 'solid', stroke: '#2B2438', strokeWidth: 1.8, roughness: 1.5 }));
+          roughSvgEl.appendChild(rs.ellipse(980, 96, 150, 52, { fill: 'rgba(255,255,255,0.72)', fillStyle: 'solid', stroke: '#2B2438', strokeWidth: 1.8, roughness: 1.5 }));
+          roughSvgEl.appendChild(rs.curve([[60, 290], [420, 265], [790, 300], [1140, 278]], { stroke: '#E9DFC8', strokeWidth: 26, roughness: 1.8 }));
+          roughSvgEl.appendChild(rs.curve([[80, 520], [460, 545], [820, 512], [1120, 535]], { stroke: '#E9DFC8', strokeWidth: 26, roughness: 1.8 }));
+        } catch (e) {}
+      }
 
       container.querySelectorAll('.map-building').forEach((btn) => {
         btn.addEventListener('click', () => {

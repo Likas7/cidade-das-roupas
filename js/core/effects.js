@@ -285,9 +285,43 @@ window.Jogo = window.Jogo || {};
     },
     installGlobalTapFX() {
       document.addEventListener('pointerdown', (e) => {
-        if (e.target && e.target.closest('button')) {
+        const btn = e.target && e.target.closest('button');
+        if (btn) {
           window.Jogo.Effects.tapRipple(e.clientX, e.clientY);
+          if (typeof window.anime === 'function' && !btn.classList.contains('multi-tap-pad')) {
+            window.anime.remove(btn);
+            window.anime({
+              targets: btn,
+              scale: [0.92, 1],
+              duration: 380,
+              easing: 'easeOutElastic(1, .55)',
+            });
+          }
         }
+      });
+    },
+    parseIcons(root) {
+      if (typeof window.twemoji === 'undefined' || !root) return;
+      const targets = root.classList && root.classList.contains('modal-backdrop')
+        ? [root]
+        : root.querySelectorAll('.arcade-hub, .closet-panel, .scene-toolbar, .scene-items-bar, .scene-subpanel, .arcade-podium');
+      targets.forEach((el) => {
+        try {
+          window.twemoji.parse(el, { folder: 'svg', ext: '.svg' });
+        } catch (e) {}
+      });
+    },
+    springStage(root) {
+      if (typeof window.anime !== 'function' || !root) return;
+      const cards = root.querySelectorAll('.map-building, .preview-stage, .arcade-podium');
+      if (!cards.length) return;
+      window.anime({
+        targets: cards,
+        scale: [0.94, 1],
+        opacity: [0.7, 1],
+        delay: window.anime.stagger(22, { start: 0 }),
+        duration: 460,
+        easing: 'easeOutElastic(1, .65)',
       });
     },
   };

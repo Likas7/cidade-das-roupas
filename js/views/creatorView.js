@@ -57,12 +57,18 @@ window.Jogo.Views = window.Jogo.Views || {};
           </button>`
       ).join('');
 
+      const collapsed = app.ui && app.ui.closetCollapsed;
       container.innerHTML = `
-        <div class="studio-layout creator-bg">
+        <div class="studio-layout creator-bg ${collapsed ? 'panel-collapsed' : ''}">
           <div class="preview-stage">
             <div class="preview-header">
               <div class="preview-name-pill">${char.name}</div>
-              <button class="btn btn-primary" id="btn-creator-wardrobe">👗 Escolher roupa</button>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-yellow btn-sm-toggle" id="btn-toggle-creator" title="Minimizar ou mostrar opções">
+                  ${collapsed ? '🎨 Opções ▴' : '⤢ Ver grande'}
+                </button>
+                <button class="btn btn-primary" id="btn-creator-wardrobe">👗 Roupas</button>
+              </div>
             </div>
             <div class="preview-podium" id="creator-podium">
               ${window.Jogo.Renderer.renderCharacterSVG(char)}
@@ -115,6 +121,16 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
         </div>
       `;
+
+      const toggleCreatorBtn = container.querySelector('#btn-toggle-creator');
+      if (toggleCreatorBtn) {
+        toggleCreatorBtn.addEventListener('click', () => {
+          if (!app.ui) return;
+          app.ui.closetCollapsed = !app.ui.closetCollapsed;
+          window.Jogo.Audio.pop();
+          app.render();
+        });
+      }
 
       const nameInput = container.querySelector('#char-name-input');
       nameInput.addEventListener('input', () => {

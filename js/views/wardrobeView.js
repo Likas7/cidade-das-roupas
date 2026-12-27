@@ -70,12 +70,18 @@ window.Jogo.Views = window.Jogo.Views || {};
             .join('')
         : `<span style="color:var(--ink-soft);font-weight:700;font-size:0.9rem;">Ainda não salvou nenhum look. Clique em "Salvar look"!</span>`;
 
+      const collapsed = app.ui && app.ui.closetCollapsed;
       container.innerHTML = `
-        <div class="studio-layout">
+        <div class="studio-layout ${collapsed ? 'panel-collapsed' : ''}">
           <div class="preview-stage">
             <div class="preview-header">
               <div class="preview-name-pill">${char.name}</div>
-              <button class="btn btn-purple" id="btn-go-creator">🎨 Editar rosto/cabelo</button>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-yellow btn-sm-toggle" id="btn-toggle-closet" title="Minimizar ou mostrar roupas">
+                  ${collapsed ? '👗 Roupas ▴' : '⤢ Ver grande'}
+                </button>
+                <button class="btn btn-purple" id="btn-go-creator">🎨 Rosto</button>
+              </div>
             </div>
             <div class="preview-podium" id="wardrobe-podium">
               ${window.Jogo.Renderer.renderCharacterSVG(char)}
@@ -105,6 +111,16 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
         </div>
       `;
+
+      const toggleClosetBtn = container.querySelector('#btn-toggle-closet');
+      if (toggleClosetBtn) {
+        toggleClosetBtn.addEventListener('click', () => {
+          if (!app.ui) return;
+          app.ui.closetCollapsed = !app.ui.closetCollapsed;
+          window.Jogo.Audio.pop();
+          app.render();
+        });
+      }
 
       const podium = container.querySelector('#wardrobe-podium');
       function bounce() {

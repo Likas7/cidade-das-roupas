@@ -212,15 +212,30 @@ window.Jogo.Views = window.Jogo.Views || {};
               : ''
           }
 
-          <div class="scene-items-bar">
-            <span class="scene-items-label">Dar para ${selectedChar.name}:</span>
-            ${quickItemsHtml}
-            <button class="item-chip ${selectedChar.outfit.handItem === 'none' ? 'active' : ''}" data-hand-item="none">
-              ✋ Guardar
+          <div class="scene-items-bar ${app.ui && !app.ui.itemsOpen ? 'collapsed' : ''}">
+            <button class="item-chip items-toggle-chip" id="btn-items-toggle">
+              ${app.ui && !app.ui.itemsOpen ? '🎁 Itens ▴' : '🎁 Itens ▾'}
             </button>
+            <div class="scene-items-list">
+              <span class="scene-items-label">Dar para ${selectedChar.name}:</span>
+              ${quickItemsHtml}
+              <button class="item-chip ${selectedChar.outfit.handItem === 'none' ? 'active' : ''}" data-hand-item="none">
+                ✋ Guardar
+              </button>
+            </div>
           </div>
         </div>
       `;
+
+      const itemsToggleBtn = container.querySelector('#btn-items-toggle');
+      if (itemsToggleBtn) {
+        itemsToggleBtn.addEventListener('click', () => {
+          if (!app.ui) return;
+          app.ui.itemsOpen = !app.ui.itemsOpen;
+          window.Jogo.Audio.pop();
+          app.render();
+        });
+      }
 
       const wardrobeBtn = container.querySelector('#btn-quick-wardrobe');
       if (wardrobeBtn) {

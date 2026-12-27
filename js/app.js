@@ -8,21 +8,39 @@ window.Jogo = window.Jogo || {};
     init() {
       this.stageEl = document.getElementById('main-stage');
       this.dockEl = document.getElementById('character-dock');
+      this.dockWrapperEl = document.getElementById('dock-wrapper');
+      this.dockToggleLabelEl = document.getElementById('dock-toggle-label');
+      this.mobileMenuEl = document.getElementById('mobile-menu-drawer');
       this.titleEl = document.getElementById('topbar-title');
       this.toastEl = document.getElementById('toast');
 
+      this.ui = {
+        mobileMenuOpen: false,
+        dockCollapsed: window.innerWidth <= 720,
+        itemsOpen: window.innerWidth > 720,
+        closetCollapsed: false,
+      };
+
+      const closeMenu = () => {
+        this.ui.mobileMenuOpen = false;
+        this.syncMenus();
+      };
+
       document.getElementById('btn-nav-map').addEventListener('click', () => {
         window.Jogo.Audio.door();
+        closeMenu();
         this.goToMap();
       });
 
       document.getElementById('btn-nav-wardrobe').addEventListener('click', () => {
         window.Jogo.Audio.door();
+        closeMenu();
         this.openWardrobe('tops');
       });
 
       document.getElementById('btn-nav-creator').addEventListener('click', () => {
         window.Jogo.Audio.door();
+        closeMenu();
         this.openCreator();
       });
 
@@ -35,6 +53,7 @@ window.Jogo = window.Jogo || {};
         window.Jogo.Audio.toggle();
         const names = { dia: 'Dia ensolarado! ☀️', tarde: 'Tarde dourada! 🌅', noite: 'Noite estrelada! 🌙' };
         this.toast(names[next]);
+        closeMenu();
         this.render();
       });
 
@@ -45,11 +64,51 @@ window.Jogo = window.Jogo || {};
         this.updateTopButtons();
         if (next) window.Jogo.Audio.sparkle();
         this.toast(next ? 'Som ligado! 🔊' : 'Som desligado 🔇');
+        closeMenu();
+      });
+
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        window.Jogo.Audio.pop();
+        this.ui.mobileMenuOpen = !this.ui.mobileMenuOpen;
+        this.syncMenus();
+      });
+
+      document.querySelectorAll('[data-proxy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.proxy);
+          if (target) target.click();
+        });
+      });
+
+      document.getElementById('btn-dock-toggle').addEventListener('click', () => {
+        window.Jogo.Audio.pop();
+        this.ui.dockCollapsed = !this.ui.dockCollapsed;
+        this.syncMenus();
       });
 
       window.Jogo.Effects.installGlobalTapFX();
+      this.syncMenus();
       this.render();
       setTimeout(() => window.Jogo.Effects.confetti(), 350);
+    },
+
+    syncMenus() {
+      if (this.mobileMenuEl) {
+        this.mobileMenuEl.classList.toggle('open', !!this.ui.mobileMenuOpen);
+        this.mobileMenuEl.setAttribute('aria-hidden', this.ui.mobileMenuOpen ? 'false' : 'true');
+      }
+      const menuBtn = document.getElementById('btn-mobile-menu');
+      if (menuBtn) {
+        menuBtn.textContent = this.ui.mobileMenuOpen ? '✕' : '☰';
+      }
+      if (this.dockWrapperEl) {
+        this.dockWrapperEl.classList.toggle('collapsed', !!this.ui.dockCollapsed);
+      }
+      if (this.dockToggleLabelEl) {
+        this.dockToggleLabelEl.textContent = this.ui.dockCollapsed
+          ? '👥 Amigos ▴'
+          : '👥 Amigos ▾';
+      }
     },
 
     toast(msg) {

@@ -63,7 +63,9 @@ window.Jogo.Views.CityMap = {
         </svg>
 
         <div class="map-hint">Escolha um lugar para visitar! 👆</div>
-        ${buildingsHtml}
+        <div class="map-buildings-layer">
+          ${buildingsHtml}
+        </div>
       </div>
     `;
 

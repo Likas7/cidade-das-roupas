@@ -3,7 +3,7 @@ window.Jogo = window.Jogo || {};
 window.Jogo.Data = window.Jogo.Data || {};
 
 window.Jogo.Data.MINIGAME_CATS = [
-  { id: 'all', label: 'Todos (52)', emoji: '🎮' },
+  { id: 'all', label: 'Todos (56)', emoji: '🎮' },
   { id: 'corrida', label: 'Corrida & Reflexo', emoji: '🏁' },
   { id: 'rapido', label: 'Toque Rápido', emoji: '⚡' },
   { id: 'memoria', label: 'Memória', emoji: '🃏' },
@@ -84,4 +84,10 @@ window.Jogo.Data.MINIGAMES = [
   { id: 'quiz_bichos', title: 'Bichos & Sons', emoji: '🦄', cat: 'escola', engine: 'quiz', color: '#3DB884', topic: 'bichos' },
   { id: 'quiz_cidade', title: 'Lugares da Cidade', emoji: '🗺️', cat: 'escola', engine: 'quiz', color: '#F7B731', topic: 'cidade' },
   { id: 'quiz_clima', title: 'Roupa do Clima', emoji: '☔', cat: 'lojas', engine: 'quiz', color: '#4CC9F0', topic: 'clima' },
+
+  /* ===== 11. JOGO DA VELHA & CAÇA AO TESOURO (+4 clássicos = 56 jogos!) ===== */
+  { id: 'ttt_flores', title: 'Velha das Flores', emoji: '🌸', cat: 'escola', engine: 'tictactoe', color: '#F25C78', p1Icon: '🌸', p2Icon: '⭐' },
+  { id: 'ttt_pets', title: 'Velha dos Pets', emoji: '🐶', cat: 'escola', engine: 'tictactoe', color: '#F4A261', p1Icon: '🐶', p2Icon: '🐱' },
+  { id: 'treas_praia', title: 'Tesouro na Praia', emoji: '💎', cat: 'rapido', engine: 'treasure', color: '#4CC9F0', cover: '🏖️', gem: '💎', empty: '🐚' },
+  { id: 'treas_casa', title: 'Presente Escondido', emoji: '🎁', cat: 'lojas', engine: 'treasure', color: '#7D5FFF', cover: '📦', gem: '🎁', empty: '🎈' },
 ];

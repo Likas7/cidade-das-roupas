@@ -51,6 +51,17 @@ window.Jogo = window.Jogo || {};
         this.openArcade();
       });
 
+      document.getElementById('btn-nav-gacha').addEventListener('click', () => {
+        window.Jogo.Audio.sparkle();
+        closeMenu();
+        window.Jogo.Gacha.open();
+      });
+
+      document.getElementById('btn-nav-runway').addEventListener('click', () => {
+        closeMenu();
+        window.Jogo.Runway.open();
+      });
+
       document.getElementById('btn-time-toggle').addEventListener('click', () => {
         const order = ['dia', 'tarde', 'noite'];
         const cur = window.Jogo.State.data.timeOfDay;
@@ -215,6 +226,8 @@ window.Jogo = window.Jogo || {};
       document.getElementById('btn-weather-toggle').textContent = weatherIcon;
       document.getElementById('btn-music-toggle').textContent = s.musicOn ? '🎵' : '🎶';
       document.getElementById('btn-sound-toggle').textContent = s.soundOn ? '🔊' : '🔇';
+      const coinsEl = document.getElementById('top-coins');
+      if (coinsEl) coinsEl.textContent = s.coins || 0;
 
       if (s.view === 'map') {
         this.titleEl.textContent = `🗺️ Cidade (${window.Jogo.Data.PLACES.length})`;

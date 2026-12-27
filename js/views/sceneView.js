@@ -299,6 +299,10 @@ window.Jogo.Views = window.Jogo.Views || {};
       }
       if (place.paintable) {
         specialControls += `<button class="item-chip" id="btn-paint-house">🎨 Pintar Casa</button>`;
+        specialControls += `<button class="item-chip" id="btn-decor-house">🛋️ Decorar</button>`;
+      }
+      if (place.paintable || place.id === 'escola') {
+        specialControls += `<button class="item-chip" id="btn-open-draw">🖍️ Desenhar</button>`;
       }
       if (place.clinic) {
         specialControls += `
@@ -343,6 +347,12 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
 
           <div class="scene-characters-layer" id="scene-chars-layer">
+            ${window.Jogo.State.getRoomDecor(place.id)
+              .map(
+                (dec) =>
+                  `<div class="room-decor-item" data-decor-id="${dec.id}" style="left:${dec.x}%;top:${dec.y}%;" title="Arraste para decorar!">${dec.emoji}</div>`
+              )
+              .join('')}
             ${charsHtml}
           </div>
 
@@ -473,6 +483,70 @@ window.Jogo.Views = window.Jogo.Views || {};
           });
         });
       }
+
+      // Decorar casa com adesivos/móveis arrastáveis!
+      const decorBtn = container.querySelector('#btn-decor-house');
+      if (decorBtn) {
+        const DECOR_ITEMS = ['🪴', '🎈', '🧸', '🎂', '🖼️', '⭐', '🎁', '🎸', '🌸', '🛋️'];
+        decorBtn.addEventListener('click', () => {
+          openSubpanel(`
+            <span style="font-weight:700;">🛋️ Colocar na casa:</span>
+            ${DECOR_ITEMS.map((em) => `<button class="item-chip" data-add-decor="${em}">${em}</button>`).join('')}
+            <button class="item-chip" id="btn-clear-decor">🧹 Limpar</button>
+            <button class="item-chip" id="close-subpanel">✕</button>
+          `);
+          subpanel.querySelector('#close-subpanel').addEventListener('click', () => {
+            subpanel.style.display = 'none';
+          });
+          subpanel.querySelector('#btn-clear-decor').addEventListener('click', () => {
+            window.Jogo.State.clearRoomDecor(place.id);
+            window.Jogo.Audio.toggle();
+            app.render();
+          });
+          subpanel.querySelectorAll('[data-add-decor]').forEach((b) => {
+            b.addEventListener('click', () => {
+              window.Jogo.State.addRoomDecor(place.id, b.dataset.addDecor);
+              window.Jogo.Audio.pop();
+              app.render();
+            });
+          });
+        });
+      }
+
+      const drawBtn = container.querySelector('#btn-open-draw');
+      if (drawBtn) {
+        drawBtn.addEventListener('click', () => window.Jogo.DrawPad.open());
+      }
+
+      // Arrastar itens de decoração da casa
+      container.querySelectorAll('.room-decor-item').forEach((el) => {
+        const decId = el.dataset.decorId;
+        let dragging = false;
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          dragging = true;
+          el.setPointerCapture(e.pointerId);
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const layerEl = container.querySelector('#scene-chars-layer');
+          const rect = layerEl.getBoundingClientRect();
+          const x = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+          const y = Math.max(24, Math.min(88, ((e.clientY - rect.top) / rect.height) * 100));
+          el.style.left = x + '%';
+          el.style.top = y + '%';
+        });
+        el.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          const layerEl = container.querySelector('#scene-chars-layer');
+          const rect = layerEl.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          window.Jogo.State.moveRoomDecor(place.id, decId, x, y);
+          window.Jogo.Audio.pop();
+        });
+      });
 
       // Consulta médica (#12)
       const docHeart = container.querySelector('#btn-doc-heart');

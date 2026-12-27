@@ -364,6 +364,9 @@ window.Jogo.Views = window.Jogo.Views || {};
       const ranked = this.session.players.slice().sort((a, b) => b.score - a.score);
       const topScore = ranked[0] ? ranked[0].score : 0;
       const earnedStars = window.Jogo.State.recordArcadeScore(this.activeGame.id, topScore);
+      const coinReward = 15 + earnedStars * 10;
+      window.Jogo.State.addCoins(coinReward);
+      if (window.Jogo.App) window.Jogo.App.updateTopButtons();
       const medals = ['🥇', '🥈', '🥉', '⭐'];
 
       const rows = ranked
@@ -382,6 +385,7 @@ window.Jogo.Views = window.Jogo.Views || {};
         <div class="arcade-play-wrap">
           <div class="arcade-podium pop-in">
             <div class="podium-stars-big">${'⭐'.repeat(earnedStars)}${'☆'.repeat(3 - earnedStars)}</div>
+            <div class="coin-reward-pill">+${coinReward} 🪙 moedinhas ganhas!</div>
             <h2>${this.activeGame.emoji} ${this.activeGame.title}</h2>
             <div class="podium-list">${rows}</div>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
@@ -444,6 +448,8 @@ window.Jogo.Views = window.Jogo.Views || {};
       else if (g.engine === 'odd') this.runOdd(body, g, finish);
       else if (g.engine === 'order') this.runOrder(body, g, finish);
       else if (g.engine === 'count') this.runCount(body, g, finish);
+      else if (g.engine === 'tictactoe') this.runTicTacToe(body, g, container, app);
+      else if (g.engine === 'treasure') this.runTreasure(body, g, finish);
       else this.runQuiz(body, g, finish);
     },
 
@@ -1134,6 +1140,134 @@ window.Jogo.Views = window.Jogo.Views || {};
         });
       }
       nextQ();
+    },
+
+    /* ===== ENGINE 12: JOGO DA VELHA (1P vs Robô Fofo ou 2P Dupla!) ===== */
+    runTicTacToe(body, g, container, app) {
+      const players = this.session.players;
+      const isVsBot = players.length === 1;
+      const p1Name = players[0].char.name;
+      const p2Name = isVsBot ? 'Robô Fofo 🤖' : players[1].char.name;
+      const board = Array(9).fill('');
+      let turn = 0;
+      let done = false;
+      const WINS = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6],
+      ];
+
+      function checkWin(mark) {
+        return WINS.some(([a, b, c]) => board[a] === mark && board[b] === mark && board[c] === mark);
+      }
+
+      function endWith(winnerIdx) {
+        done = true;
+        if (winnerIdx === 0) players[0].score = 150;
+        else if (winnerIdx === 1 && players[1]) players[1].score = 150;
+        else players.forEach((p) => (p.score = 90));
+        addTimeout(() => Arcade.renderPodium(container, app), 700);
+      }
+
+      function draw() {
+        body.innerHTML = `
+          <div class="mini-hud">
+            <span>Vez de: <strong>${turn === 0 ? p1Name + ' ' + g.p1Icon : p2Name + ' ' + g.p2Icon}</strong></span>
+            <span>${g.p1Icon} vs ${g.p2Icon}</span>
+          </div>
+          <div class="whack-grid">
+            ${board.map((cell, i) => `<button class="whack-hole" data-ttt="${i}">${cell}</button>`).join('')}
+          </div>
+        `;
+        body.querySelectorAll('[data-ttt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (done) return;
+            const i = Number(btn.dataset.ttt);
+            if (board[i]) return;
+            const mark = turn === 0 ? g.p1Icon : g.p2Icon;
+            board[i] = mark;
+            window.Jogo.Audio.pop();
+            if (checkWin(mark)) {
+              draw();
+              endWith(turn);
+              return;
+            }
+            if (board.every(Boolean)) {
+              draw();
+              endWith(-1);
+              return;
+            }
+            turn = 1 - turn;
+            draw();
+            if (isVsBot && turn === 1 && !done) {
+              addTimeout(() => {
+                const empties = board.map((v, idx) => (v ? -1 : idx)).filter((x) => x >= 0);
+                if (!empties.length) return;
+                const move = pick(empties);
+                board[move] = g.p2Icon;
+                window.Jogo.Audio.pop();
+                if (checkWin(g.p2Icon)) {
+                  draw();
+                  endWith(1);
+                } else if (board.every(Boolean)) {
+                  draw();
+                  endWith(-1);
+                } else {
+                  turn = 0;
+                  draw();
+                }
+              }, 420);
+            }
+          });
+        });
+      }
+      draw();
+    },
+
+    /* ===== ENGINE 13: CAÇA AO TESOURO ===== */
+    runTreasure(body, g, finish) {
+      const gems = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 3);
+      const opened = Array(9).fill(false);
+      let found = 0;
+      let tries = 0;
+
+      function draw() {
+        body.innerHTML = `
+          <div class="mini-hud">
+            <span>Ache os 3 tesouros ${g.gem}! (${found}/3)</span>
+            <span>Tentativas: <strong>${tries}</strong></span>
+          </div>
+          <div class="whack-grid">
+            ${opened
+              .map((op, i) => {
+                const isGem = gems.includes(i);
+                return `<button class="whack-hole ${op && isGem ? 'bonus-hole' : ''}" data-tr="${i}">${op ? (isGem ? g.gem : g.empty) : g.cover}</button>`;
+              })
+              .join('')}
+          </div>
+        `;
+        body.querySelectorAll('[data-tr]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const i = Number(btn.dataset.tr);
+            if (opened[i]) return;
+            opened[i] = true;
+            tries++;
+            if (gems.includes(i)) {
+              found++;
+              window.Jogo.Audio.sparkle();
+              window.Jogo.Effects.sparkles(e.clientX, e.clientY);
+            } else {
+              window.Jogo.Audio.pop();
+            }
+            draw();
+            if (found >= 3) {
+              const pts = Math.max(70, 180 - (tries - 3) * 18);
+              addTimeout(() => finish(pts), 480);
+            }
+          });
+        });
+      }
+      draw();
     },
   };
 

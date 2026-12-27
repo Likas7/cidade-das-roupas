@@ -41,6 +41,9 @@ window.Jogo = window.Jogo || {};
       arcadeScores: {}, // { gameId: { best, stars } }
       arcadeFavorites: [],
       arcadeDifficulty: 'facil', // 'facil' | 'normal'
+      coins: 100,
+      unlockedSecrets: [],
+      roomDecor: {}, // { placeId: [{ id, emoji, x, y }] }
     };
   }
 
@@ -78,6 +81,9 @@ window.Jogo = window.Jogo || {};
       if (saved.arcadeScores && typeof saved.arcadeScores === 'object') base.arcadeScores = saved.arcadeScores;
       if (Array.isArray(saved.arcadeFavorites)) base.arcadeFavorites = saved.arcadeFavorites;
       if (saved.arcadeDifficulty) base.arcadeDifficulty = saved.arcadeDifficulty;
+      if (typeof saved.coins === 'number') base.coins = saved.coins;
+      if (Array.isArray(saved.unlockedSecrets)) base.unlockedSecrets = saved.unlockedSecrets;
+      if (saved.roomDecor && typeof saved.roomDecor === 'object') base.roomDecor = saved.roomDecor;
       return base;
     } catch (e) {
       return createInitialState();
@@ -105,6 +111,9 @@ window.Jogo = window.Jogo || {};
           arcadeScores: this.data.arcadeScores,
           arcadeFavorites: this.data.arcadeFavorites,
           arcadeDifficulty: this.data.arcadeDifficulty,
+          coins: this.data.coins,
+          unlockedSecrets: this.data.unlockedSecrets,
+          roomDecor: this.data.roomDecor,
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {}
@@ -309,6 +318,53 @@ window.Jogo = window.Jogo || {};
       if (idx >= 0) list.splice(idx, 1);
       else list.push(gameId);
       this.data.arcadeFavorites = list;
+      this.save();
+    },
+
+    addCoins(amount) {
+      this.data.coins = Math.max(0, (this.data.coins || 0) + amount);
+      this.save();
+      return this.data.coins;
+    },
+
+    unlockSecret(secretId) {
+      if (!this.data.unlockedSecrets) this.data.unlockedSecrets = [];
+      if (!this.data.unlockedSecrets.includes(secretId)) {
+        this.data.unlockedSecrets.push(secretId);
+        this.save();
+        return true;
+      }
+      return false;
+    },
+
+    getRoomDecor(placeId) {
+      if (!this.data.roomDecor[placeId]) this.data.roomDecor[placeId] = [];
+      return this.data.roomDecor[placeId];
+    },
+
+    addRoomDecor(placeId, emoji) {
+      const list = this.getRoomDecor(placeId);
+      if (list.length >= 16) list.shift();
+      list.push({
+        id: 'dec_' + Date.now() + '_' + Math.floor(Math.random() * 99),
+        emoji,
+        x: 24 + Math.round(Math.random() * 52),
+        y: 52 + Math.round(Math.random() * 28),
+      });
+      this.save();
+    },
+
+    moveRoomDecor(placeId, decId, x, y) {
+      const item = this.getRoomDecor(placeId).find((d) => d.id === decId);
+      if (item) {
+        item.x = Math.max(8, Math.min(92, x));
+        item.y = Math.max(24, Math.min(88, y));
+        this.save();
+      }
+    },
+
+    clearRoomDecor(placeId) {
+      this.data.roomDecor[placeId] = [];
       this.save();
     },
   };

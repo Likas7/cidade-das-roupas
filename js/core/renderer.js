@@ -240,6 +240,15 @@ window.Jogo = window.Jogo || {};
           <circle cx="148" cy="144" r="8" fill="#FFD166"/>
         </g>`;
     }
+    if (accId === 'asas_arcoiris') {
+      return `
+        <g stroke="#2B2438" stroke-width="2.5">
+          <ellipse cx="44" cy="136" rx="34" ry="18" fill="#F25C78" transform="rotate(-24 44 136)"/>
+          <ellipse cx="156" cy="136" rx="34" ry="18" fill="#4DA6FF" transform="rotate(24 156 136)"/>
+          <ellipse cx="52" cy="166" rx="26" ry="14" fill="#F7B731" transform="rotate(18 52 166)"/>
+          <ellipse cx="148" cy="166" rx="26" ry="14" fill="#3DB884" transform="rotate(-18 148 166)"/>
+        </g>`;
+    }
     return '';
   }
 
@@ -368,6 +377,12 @@ window.Jogo = window.Jogo || {};
         <ellipse cx="100" cy="186" rx="56" ry="22" fill="${fill}" stroke="${d}" stroke-width="2.5"/>
         <path d="M48,186 Q74,204 100,192 Q126,204 152,186" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3"/>`;
     }
+    if (dressId === 'vestido_sereia') {
+      return `
+        <path d="M72,126 L128,126 L124,172 L76,172 Z" fill="#B388EB" stroke="#2B2438" stroke-width="2.5"/>
+        <path d="M74,172 L126,172 L118,228 L142,248 Q100,238 58,248 L82,228 Z" fill="#2EC4B6" stroke="#2B2438" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M84,192 Q100,202 116,192 M86,210 Q100,220 114,210" fill="none" stroke="#FFF8EE" stroke-width="2.6" stroke-linecap="round"/>`;
+    }
     if (dressId === 'pijama' || dressId === 'macacao') {
       return `
         <path d="M68,125 L48,154 L63,163 L75,143 Z" fill="${fill}" stroke="${d}" stroke-width="2.5"/>
@@ -397,6 +412,8 @@ window.Jogo = window.Jogo || {};
         return `<g transform="translate(100,34)"><ellipse cx="-16" cy="0" rx="15" ry="10" fill="${color}" stroke="${d}" stroke-width="2.5" transform="rotate(-12 -16 0)"/><ellipse cx="16" cy="0" rx="15" ry="10" fill="${color}" stroke="${d}" stroke-width="2.5" transform="rotate(12 16 0)"/><circle cx="0" cy="0" r="7" fill="${d}"/></g>`;
       case 'coroa':
         return `<path d="M70,42 L66,14 L84,29 L100,10 L116,29 L134,14 L130,42 Z" fill="${color}" stroke="${d}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="30" r="4" fill="#FF5E9C"/>`;
+      case 'coroa_diamante':
+        return `<path d="M66,42 L62,12 L82,28 L100,6 L118,28 L138,12 L134,42 Z" fill="#9BF6FF" stroke="#2B2438" stroke-width="2.6" stroke-linejoin="round"/><polygon points="100,20 107,30 100,38 93,30" fill="#FFFFFF" stroke="#2B2438" stroke-width="1.8"/>`;
       case 'tiara_unicornio':
         return `
           <path d="M62,48 Q100,32 138,48" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
@@ -437,6 +454,8 @@ window.Jogo = window.Jogo || {};
         return `<g fill="rgba(255,255,255,0.22)" stroke="${color}" stroke-width="3.8"><circle cx="81" cy="83" r="13"/><circle cx="119" cy="83" r="13"/><line x1="94" y1="83" x2="106" y2="83"/></g>`;
       case 'oculos_sol':
         return `<g fill="#2D2645" stroke="${color}" stroke-width="3.5"><rect x="66" y="72" width="29" height="20" rx="8"/><rect x="105" y="72" width="29" height="20" rx="8"/><line x1="95" y1="80" x2="105" y2="80"/></g>`;
+      case 'oculos_estrela':
+        return `<g fill="#F7B731" stroke="#2B2438" stroke-width="2.2"><text x="81" y="92" text-anchor="middle" font-size="28">★</text><text x="119" y="92" text-anchor="middle" font-size="28">★</text><line x1="92" y1="82" x2="108" y2="82" stroke="#2B2438" stroke-width="3"/></g>`;
       case 'colar_perola':
         return `<g fill="${color}" stroke="#D8DCE6" stroke-width="1.2"><circle cx="82" cy="128" r="4"/><circle cx="91" cy="133" r="4"/><circle cx="100" cy="135" r="4.5"/><circle cx="109" cy="133" r="4"/><circle cx="118" cy="128" r="4"/></g>`;
       case 'cachecol':
@@ -500,6 +519,23 @@ window.Jogo = window.Jogo || {};
         <circle cx="0" cy="0" r="12.5" fill="#FFFFFF" stroke="${ink}" stroke-width="2.2"/>
         <path d="M-8,-10 Q0,-16 8,-8" fill="none" stroke="#F25C78" stroke-width="4" stroke-linecap="round"/>
         <circle cx="-4.5" cy="0" r="2" fill="${ink}"/><circle cx="4.5" cy="0" r="2" fill="${ink}"/>`;
+    } else if (petId === 'pandinha') {
+      petArt = `
+        <circle cx="-10" cy="-10" r="5" fill="${ink}"/><circle cx="10" cy="-10" r="5" fill="${ink}"/>
+        <ellipse cx="0" cy="14" rx="13" ry="10" fill="#FFFFFF" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="12.5" fill="#FFFFFF" stroke="${ink}" stroke-width="2.2"/>
+        <ellipse cx="-5" cy="0" rx="3.8" ry="4.5" fill="${ink}"/><ellipse cx="5" cy="0" rx="3.8" ry="4.5" fill="${ink}"/>
+        <circle cx="-4.5" cy="-0.5" r="1.3" fill="#FFF"/><circle cx="5.5" cy="-0.5" r="1.3" fill="#FFF"/>
+        <ellipse cx="0" cy="4.5" rx="2.5" ry="1.8" fill="${ink}"/>`;
+    } else if (petId === 'dragaozinho') {
+      petArt = `
+        <polygon points="-14,6 -24,-4 -10,-2" fill="#F7B731" stroke="${ink}" stroke-width="1.8"/>
+        <polygon points="14,6 24,-4 10,-2" fill="#F7B731" stroke="${ink}" stroke-width="1.8"/>
+        <ellipse cx="0" cy="14" rx="13" ry="10" fill="#3DB884" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="12.5" fill="#52D19C" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="-4.5" cy="-1" r="2.2" fill="${ink}"/><circle cx="4.5" cy="-1" r="2.2" fill="${ink}"/>
+        <polygon points="-6,-11 -3,-18 0,-12" fill="#F7B731" stroke="${ink}" stroke-width="1.5"/>
+        <polygon points="0,-12 3,-18 6,-11" fill="#F7B731" stroke="${ink}" stroke-width="1.5"/>`;
     } else {
       return '';
     }

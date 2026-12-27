@@ -65,6 +65,7 @@ window.Jogo.Data.CLOTHES = {
     { id: 'chef_roupa', label: 'Chef Chique' },
     { id: 'astronauta', label: 'Astronauta' },
     { id: 'policial', label: 'Policial' },
+    { id: 'vestido_sereia', label: 'Sereia Mágica' },
   ],
   shoes: [
     { id: 'none', label: 'Descalço' },
@@ -87,12 +88,15 @@ window.Jogo.Data.CLOTHES = {
     { id: 'chapeu_chef', label: 'Chef Chique' },
     { id: 'capacete_astro', label: 'Astronauta' },
     { id: 'quepe_policia', label: 'Policial' },
+    { id: 'coroa_diamante', label: 'Coroa Diamante' },
   ],
   accessories: [
     { id: 'none', label: 'Nenhum' },
     { id: 'asas_fada', label: 'Asas de Fada' },
     { id: 'asas_borboleta', label: 'Asas Borboleta' },
+    { id: 'asas_arcoiris', label: 'Asas Arco-íris' },
     { id: 'capa_heroina', label: 'Capa Heroína' },
+    { id: 'oculos_estrela', label: 'Óculos Estrela' },
     { id: 'oculos_redondo', label: 'Óculos Redondo' },
     { id: 'oculos_sol', label: 'Óculos de Sol' },
     { id: 'mochila', label: 'Mochila' },

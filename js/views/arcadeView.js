@@ -1,4 +1,8 @@
-/* Cidade das Roupas — Central de 52 Minijogos (1 Jogador, Dupla 2P ou Quarteto 4P!) */
+/* Cidade das Roupas — Central de 52 Minijogos Melhorados!
+ * - 1 Jogador, Dupla (2P) ou Quarteto (4P)
+ * - Dificuldade Fácil / Normal, Favoritos ❤️, Recordes & Estrelas ⭐ (0–3 por jogo)
+ * - Personagens reais correndo nas pistas, combos 🔥, bônus dourados 🌟, física suave e feedback visual!
+ */
 window.Jogo = window.Jogo || {};
 window.Jogo.Views = window.Jogo.Views || {};
 
@@ -7,12 +11,15 @@ window.Jogo.Views = window.Jogo.Views || {};
   const SIMON_FREQS = [523.25, 659.25, 783.99, 1046.5];
 
   let activeTimers = [];
+  let activeRafs = [];
   function clearTimers() {
     activeTimers.forEach((t) => {
       clearTimeout(t);
       clearInterval(t);
     });
     activeTimers = [];
+    activeRafs.forEach((id) => cancelAnimationFrame(id));
+    activeRafs = [];
   }
   function addTimeout(fn, ms) {
     const id = setTimeout(fn, ms);
@@ -38,16 +45,29 @@ window.Jogo.Views = window.Jogo.Views || {};
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
+  function spawnFloatText(parent, xPct, yPct, text, isBad) {
+    if (!parent) return;
+    const el = document.createElement('div');
+    el.className = `float-score ${isBad ? 'bad' : 'good'}`;
+    el.textContent = text;
+    el.style.left = xPct + '%';
+    el.style.top = yPct + '%';
+    parent.appendChild(el);
+    addTimeout(() => el.remove(), 750);
+  }
+
   function buildQuizQuestion(topic) {
     if (topic === 'soma') {
-      const a = 1 + Math.floor(Math.random() * 9);
-      const b = 1 + Math.floor(Math.random() * 9);
+      const maxN = window.Jogo.State.data.arcadeDifficulty === 'facil' ? 6 : 10;
+      const a = 1 + Math.floor(Math.random() * maxN);
+      const b = 1 + Math.floor(Math.random() * maxN);
       const ans = a + b;
       const opts = shuffle([ans, ans + 1, Math.max(1, ans - 1), ans + 2]).map(String);
       return { q: `Quanto é ${a} + ${b}?`, answer: String(ans), options: opts };
     }
     if (topic === 'sub') {
-      const a = 5 + Math.floor(Math.random() * 10);
+      const maxN = window.Jogo.State.data.arcadeDifficulty === 'facil' ? 8 : 14;
+      const a = 4 + Math.floor(Math.random() * maxN);
       const b = 1 + Math.floor(Math.random() * (a - 1));
       const ans = a - b;
       const opts = shuffle([ans, ans + 1, Math.max(0, ans - 1), ans + 2]).map(String);
@@ -60,6 +80,7 @@ window.Jogo.Views = window.Jogo.Views || {};
         { q: 'Vermelho + Amarelo vira qual cor?', answer: '🟠 Laranja', options: ['🟠 Laranja', '🟢 Verde', '🔵 Azul', '⚫ Preto'] },
         { q: 'Azul + Amarelo vira qual cor?', answer: '🟢 Verde', options: ['🟢 Verde', '🩷 Rosa', '🔴 Vermelho', '🟤 Marrom'] },
         { q: 'Qual é a cor da grama do Parque?', answer: '🟢 Verde', options: ['🟢 Verde', '🟣 Roxo', '🟡 Amarelo', '🟠 Laranja'] },
+        { q: 'Branco + Vermelho vira qual cor?', answer: '🩷 Rosa', options: ['🩷 Rosa', '🔵 Azul', '🟢 Verde', '⚫ Preto'] },
       ];
       const item = pick(bank);
       return { q: item.q, answer: item.answer, options: shuffle(item.options) };
@@ -70,6 +91,7 @@ window.Jogo.Views = window.Jogo.Views || {};
         { q: 'Quem faz "Au-au"?', answer: '🐶 Cachorro', options: ['🐶 Cachorro', '🐱 Gatinho', '🐟 Peixe', '🐢 Tartaruga'] },
         { q: 'Quem adora cenoura e pula?', answer: '🐰 Coelho', options: ['🐰 Coelho', '🦁 Leão', '🐬 Golfinho', '🦉 Coruja'] },
         { q: 'Quem voa e canta na árvore?', answer: '🐦 Pássaro', options: ['🐦 Pássaro', '🐘 Elefante', '🐢 Tartaruga', '🐶 Cachorro'] },
+        { q: 'Quem tem chifre mágico de arco-íris?', answer: '🦄 Unicórnio', options: ['🦄 Unicórnio', '🐮 Vaca', '🐸 Sapo', '🦆 Pato'] },
       ];
       const item = pick(bank);
       return { q: item.q, answer: item.answer, options: shuffle(item.options) };
@@ -80,6 +102,7 @@ window.Jogo.Views = window.Jogo.Views || {};
         { q: 'Onde assistimos filme com pipoca?', answer: '🎬 Cinema', options: ['🎬 Cinema', '🏫 Escola', '🐾 Pet Shop', '🏠 Casa'] },
         { q: 'Onde ouvimos o coração com estetoscópio?', answer: '🏥 Médico', options: ['🏥 Médico', '🍦 Sorveteria', '🧸 Brinquedos', '🌳 Parque'] },
         { q: 'Onde tem mar, areia e conchinhas?', answer: '🏖️ Praia', options: ['🏖️ Praia', '🍽️ Restaurante', '🏫 Escola', '💇 Salão'] },
+        { q: 'Onde adotamos um cachorrinho ou gatinho?', answer: '🐾 Pet Shop', options: ['🐾 Pet Shop', '👟 Sapatos', '🎬 Cinema', '🏫 Escola'] },
       ];
       const item = pick(bank);
       return { q: item.q, answer: item.answer, options: shuffle(item.options) };
@@ -95,7 +118,7 @@ window.Jogo.Views = window.Jogo.Views || {};
   }
 
   const Arcade = {
-    playerCount: 1, // 1 | 2 | 4
+    playerCount: 1,
     selectedCategory: 'all',
     playerCharIds: ['alice', 'rafaela', 'felipe', 'isabela'],
     activeGame: null,
@@ -132,12 +155,26 @@ window.Jogo.Views = window.Jogo.Views || {};
     },
 
     renderHub(container, app) {
-      const allChars = window.Jogo.State.data.characters;
+      const s = window.Jogo.State.data;
+      const allChars = s.characters;
       const players = this.getActivePlayers();
-      const cats = window.Jogo.Data.MINIGAME_CATS;
-      const games = window.Jogo.Data.MINIGAMES.filter(
-        (g) => this.selectedCategory === 'all' || g.cat === this.selectedCategory
-      );
+      const favs = s.arcadeFavorites || [];
+      const scores = s.arcadeScores || {};
+      const diff = s.arcadeDifficulty || 'facil';
+
+      const totalStars = Object.values(scores).reduce((acc, v) => acc + (v.stars || 0), 0);
+      const maxStars = window.Jogo.Data.MINIGAMES.length * 3;
+
+      const cats = [
+        ...window.Jogo.Data.MINIGAME_CATS,
+        { id: 'favs', label: `Favoritos (${favs.length})`, emoji: '❤️' },
+      ];
+
+      const games = window.Jogo.Data.MINIGAMES.filter((g) => {
+        if (this.selectedCategory === 'all') return true;
+        if (this.selectedCategory === 'favs') return favs.includes(g.id);
+        return g.cat === this.selectedCategory;
+      });
 
       const playersHtml = players
         .map(
@@ -159,31 +196,43 @@ window.Jogo.Views = window.Jogo.Views || {};
         )
         .join('');
 
-      const gamesHtml = games
-        .map(
-          (g, idx) => `
-          <button class="game-card pop-in" data-game-id="${g.id}" style="--g-color:${g.color};">
-            <span class="game-num">#${idx + 1}</span>
-            <span class="game-emoji">${g.emoji}</span>
-            <span class="game-title">${g.title}</span>
-          </button>`
-        )
-        .join('');
+      const gamesHtml = games.length
+        ? games
+            .map((g, idx) => {
+              const rec = scores[g.id] || { best: 0, stars: 0 };
+              const starsStr = '⭐'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars);
+              const isFav = favs.includes(g.id);
+              const isMultiLive = g.engine === 'race' || g.engine === 'reaction';
+              return `
+                <div class="game-card pop-in" data-game-id="${g.id}" style="--g-color:${g.color};" role="button" tabindex="0">
+                  <span class="game-num">#${idx + 1}</span>
+                  <button class="fav-heart-btn ${isFav ? 'active' : ''}" data-fav-id="${g.id}" title="Favoritar">${isFav ? '❤️' : '🤍'}</button>
+                  <span class="game-emoji">${g.emoji}</span>
+                  <span class="game-title">${g.title}</span>
+                  <span class="game-stars">${starsStr}</span>
+                  ${isMultiLive ? `<span class="game-live-tag">Juntos na tela!</span>` : ''}
+                </div>`;
+            })
+            .join('')
+        : `<div class="empty-favs">Toque no 🤍 de qualquer jogo para guardar nos seus favoritos!</div>`;
 
       container.innerHTML = `
         <div class="arcade-hub">
           <div class="arcade-top-card">
             <div class="arcade-mode-row">
-              <span class="arcade-heading">🎮 Quantos vão jogar?</span>
+              <span class="arcade-heading">🎮 52 Minijogos • ⭐ ${totalStars}/${maxStars}</span>
               <div class="mode-pills">
-                <button class="btn ${this.playerCount === 1 ? 'btn-primary' : ''}" data-pcount="1">👤 1 Jogador</button>
-                <button class="btn ${this.playerCount === 2 ? 'btn-primary' : ''}" data-pcount="2">👥 Dupla (2)</button>
-                <button class="btn ${this.playerCount === 4 ? 'btn-primary' : ''}" data-pcount="4">👨‍👩‍👧‍👦 Quarteto (4)</button>
-                <button class="btn btn-yellow" id="btn-random-game">🎲 Sorteio!</button>
+                <button class="btn ${this.playerCount === 1 ? 'btn-primary' : ''}" data-pcount="1">👤 1P</button>
+                <button class="btn ${this.playerCount === 2 ? 'btn-primary' : ''}" data-pcount="2">👥 2P</button>
+                <button class="btn ${this.playerCount === 4 ? 'btn-primary' : ''}" data-pcount="4">👨‍👩‍👧‍👦 4P</button>
+                <button class="btn ${diff === 'facil' ? 'btn-teal' : 'btn-purple'}" id="btn-diff-toggle">
+                  ${diff === 'facil' ? '😊 Fácil' : '⚡ Normal'}
+                </button>
+                <button class="btn btn-yellow" id="btn-random-game">🎲 Sorteio</button>
               </div>
             </div>
             <div class="arcade-players-row">
-              <span class="arcade-subhint">Toque para trocar o personagem:</span>
+              <span class="arcade-subhint">Jogadores (toque para trocar):</span>
               ${playersHtml}
             </div>
           </div>
@@ -202,6 +251,14 @@ window.Jogo.Views = window.Jogo.Views || {};
           window.Jogo.Audio.pop();
           this.renderHub(container, app);
         });
+      });
+
+      container.querySelector('#btn-diff-toggle').addEventListener('click', () => {
+        s.arcadeDifficulty = s.arcadeDifficulty === 'facil' ? 'normal' : 'facil';
+        window.Jogo.State.save();
+        window.Jogo.Audio.pop();
+        app.toast(s.arcadeDifficulty === 'facil' ? 'Modo Fácil ligado! 😊' : 'Modo Normal ligado! ⚡');
+        this.renderHub(container, app);
       });
 
       container.querySelectorAll('[data-cycle-slot]').forEach((btn) => {
@@ -225,13 +282,21 @@ window.Jogo.Views = window.Jogo.Views || {};
       });
 
       container.querySelector('#btn-random-game').addEventListener('click', () => {
-        const g = pick(window.Jogo.Data.MINIGAMES);
-        this.startGame(g, container, app);
+        this.startGame(pick(window.Jogo.Data.MINIGAMES), container, app);
       });
 
-      container.querySelectorAll('[data-game-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const g = window.Jogo.Data.MINIGAMES.find((x) => x.id === btn.dataset.gameId);
+      container.querySelectorAll('[data-fav-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.Jogo.State.toggleArcadeFavorite(btn.dataset.favId);
+          window.Jogo.Audio.pop();
+          this.renderHub(container, app);
+        });
+      });
+
+      container.querySelectorAll('[data-game-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const g = window.Jogo.Data.MINIGAMES.find((x) => x.id === card.dataset.gameId);
           if (g) this.startGame(g, container, app);
         });
       });
@@ -277,7 +342,7 @@ window.Jogo.Views = window.Jogo.Views || {};
           <div class="arcade-interstitial pop-in">
             <div class="interstitial-avatar">${window.Jogo.Renderer.renderCharacterSVG(nextP.char)}</div>
             <h2>Vez de ${nextP.char.name}!</h2>
-            <p>Passe o celular ou prepare o dedo! 👇</p>
+            <p>Prepare o dedo para jogar! 👇</p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
               <button class="btn btn-primary" id="btn-start-turn">▶️ Começar minha vez!</button>
               <button class="btn" id="btn-back-hub">↩️ Voltar</button>
@@ -297,6 +362,8 @@ window.Jogo.Views = window.Jogo.Views || {};
       window.Jogo.Audio.sparkle();
       window.Jogo.Effects.confetti();
       const ranked = this.session.players.slice().sort((a, b) => b.score - a.score);
+      const topScore = ranked[0] ? ranked[0].score : 0;
+      const earnedStars = window.Jogo.State.recordArcadeScore(this.activeGame.id, topScore);
       const medals = ['🥇', '🥈', '🥉', '⭐'];
 
       const rows = ranked
@@ -314,12 +381,13 @@ window.Jogo.Views = window.Jogo.Views || {};
       container.innerHTML = `
         <div class="arcade-play-wrap">
           <div class="arcade-podium pop-in">
-            <h2>🏆 Fim do Jogo: ${this.activeGame.emoji} ${this.activeGame.title}</h2>
+            <div class="podium-stars-big">${'⭐'.repeat(earnedStars)}${'☆'.repeat(3 - earnedStars)}</div>
+            <h2>${this.activeGame.emoji} ${this.activeGame.title}</h2>
             <div class="podium-list">${rows}</div>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
               <button class="btn btn-primary" id="btn-replay">🔄 Jogar de novo</button>
               <button class="btn btn-yellow" id="btn-next-random">🎲 Outro jogo</button>
-              <button class="btn btn-teal" id="btn-podium-hub">🎮 Ver 52 jogos</button>
+              <button class="btn btn-teal" id="btn-podium-hub">🎮 52 jogos</button>
             </div>
           </div>
         </div>
@@ -379,10 +447,11 @@ window.Jogo.Views = window.Jogo.Views || {};
       else this.runQuiz(body, g, finish);
     },
 
-    /* ===== ENGINE 1: CORRIDA SIMULTÂNEA (1P / 2P / 4P!) ===== */
+    /* ===== ENGINE 1: CORRIDA COM OS PERSONAGENS REAIS NA PISTA! (1P / 2P / 4P) ===== */
     runRace(body, g, container, app) {
       const players = this.session.players;
-      const goal = g.goal || 16;
+      const isEasy = window.Jogo.State.data.arcadeDifficulty === 'facil';
+      const goal = isEasy ? 14 : 20;
       const progress = players.map(() => 0);
       let ended = false;
 
@@ -392,7 +461,9 @@ window.Jogo.Views = window.Jogo.Views || {};
           <div class="race-lane">
             <div class="race-lane-label">${p.char.name}</div>
             <div class="race-track">
-              <div class="race-runner" id="runner-${i}" style="left:4%;">${g.icon}</div>
+              <div class="race-runner race-avatar-runner" id="runner-${i}" style="left:2%;">
+                ${window.Jogo.Renderer.renderCharacterSVG(p.char, { avatarOnly: true })}
+              </div>
               <div class="race-flag">${g.track}</div>
             </div>
           </div>`
@@ -404,7 +475,7 @@ window.Jogo.Views = window.Jogo.Views || {};
           (p, i) => `
           <button class="multi-tap-pad" data-race-pad="${i}" style="background:${p.color};">
             <span class="pad-emoji">${g.icon}</span>
-            <span>${p.char.name} — TOQUE!</span>
+            <span>${p.char.name} — CORRA!</span>
           </button>`
         )
         .join('');
@@ -421,19 +492,24 @@ window.Jogo.Views = window.Jogo.Views || {};
           const idx = Number(btn.dataset.racePad);
           progress[idx]++;
           window.Jogo.Audio.pop();
-          const pct = Math.min(88, 4 + (progress[idx] / goal) * 84);
+          const pct = Math.min(86, 2 + (progress[idx] / goal) * 84);
           const runner = body.querySelector(`#runner-${idx}`);
-          if (runner) runner.style.left = pct + '%';
+          if (runner) {
+            runner.style.left = pct + '%';
+            runner.classList.remove('bounce-once');
+            void runner.offsetWidth;
+            runner.classList.add('bounce-once');
+          }
           if (progress[idx] >= goal) {
             ended = true;
-            players.forEach((p, i) => (p.score = progress[i] * 10));
+            players.forEach((p, i) => (p.score = Math.round((progress[i] / goal) * 150)));
             this.renderPodium(container, app);
           }
         });
       });
     },
 
-    /* ===== ENGINE 2: REFLEXO / LUZ VERDE SIMULTÂNEO (1P / 2P / 4P!) ===== */
+    /* ===== ENGINE 2: REFLEXO / LUZ VERDE COM AVATARES (1P / 2P / 4P) ===== */
     runReaction(body, g, container, app) {
       const players = this.session.players;
       let round = 1;
@@ -448,20 +524,21 @@ window.Jogo.Views = window.Jogo.Views || {};
           .map(
             (p, i) => `
             <button class="multi-tap-pad" data-react-pad="${i}" style="background:${p.color};">
-              <span>${p.char.name} (${p.score}⭐)</span>
+              <span class="arcade-mini-avatar">${window.Jogo.Renderer.renderCharacterSVG(p.char, { avatarOnly: true })}</span>
+              <span>${p.char.name} (${p.score} pts)</span>
             </button>`
           )
           .join('');
 
         body.innerHTML = `
           <div class="react-signal wait" id="react-signal">
-            <div style="font-size:0.9rem;">Rodada ${round}/${totalRounds}</div>
+            <div style="font-size:0.88rem;">Rodada ${round}/${totalRounds}</div>
             <div id="react-text">${g.waitText}</div>
           </div>
           <div class="multi-pads-grid count-${players.length}">${padsHtml}</div>
         `;
 
-        const delay = 1400 + Math.random() * 2400;
+        const delay = 1300 + Math.random() * 2300;
         addTimeout(() => {
           isGreen = true;
           const sig = body.querySelector('#react-signal');
@@ -481,15 +558,15 @@ window.Jogo.Views = window.Jogo.Views || {};
             const idx = Number(btn.dataset.reactPad);
             if (!isGreen) {
               window.Jogo.Audio.toggle();
-              btn.textContent = `${players[idx].char.name} queimou! 😅`;
+              btn.classList.add('shake-once');
               return;
             }
             locked = true;
-            players[idx].score += 100;
+            players[idx].score += 50;
             window.Jogo.Audio.sparkle();
             window.Jogo.Effects.confetti();
             const txt = body.querySelector('#react-text');
-            if (txt) txt.textContent = `🏆 ${players[idx].char.name} venceu a rodada!`;
+            if (txt) txt.textContent = `🏆 ${players[idx].char.name} foi mais rápido!`;
             addTimeout(() => {
               if (round < totalRounds) {
                 round++;
@@ -497,95 +574,140 @@ window.Jogo.Views = window.Jogo.Views || {};
               } else {
                 Arcade.renderPodium(container, app);
               }
-            }, 950);
+            }, 900);
           });
         });
       }
       renderRound();
     },
 
-    /* ===== ENGINE 3: PEGAR CAINDO (15 segundos) ===== */
+    /* ===== ENGINE 3: PEGAR CAINDO (Física suave 60fps + Bônus 🌟 + Combos 🔥!) ===== */
     runCatch(body, g, finish) {
+      const isEasy = window.Jogo.State.data.arcadeDifficulty === 'facil';
       let score = 0;
-      let timeLeft = 14;
+      let combo = 0;
+      const totalSec = isEasy ? 16 : 14;
+      let timeLeft = totalSec;
+      const items = [];
+
       body.innerHTML = `
         <div class="mini-hud">
-          <span>⭐ Pontos: <strong id="m-score">0</strong></span>
+          <span>⭐ <strong id="m-score">0</strong> <span id="m-combo" class="combo-pill"></span></span>
           <span>⏱️ <strong id="m-time">${timeLeft}s</strong></span>
         </div>
+        <div class="timer-bar-wrap"><div class="timer-bar-fill" id="m-bar" style="width:100%;"></div></div>
         <div class="catch-arena" id="catch-arena"></div>
       `;
       const arena = body.querySelector('#catch-arena');
 
       function spawnItem() {
-        const isBad = Math.random() < 0.2;
+        const roll = Math.random();
+        const kind = roll < 0.14 ? 'bonus' : roll < 0.30 ? 'bad' : 'good';
         const el = document.createElement('button');
-        el.className = 'falling-item';
-        el.textContent = isBad ? g.bad : pick(g.items);
-        el.style.left = 8 + Math.random() * 82 + '%';
+        el.className = `falling-item ${kind === 'bonus' ? 'bonus-glow' : ''}`;
+        el.textContent = kind === 'bonus' ? '🌟' : kind === 'bad' ? g.bad : pick(g.items);
+        const x = 8 + Math.random() * 82;
+        el.style.left = x + '%';
         el.style.top = '-10%';
         arena.appendChild(el);
 
-        let y = -10;
-        const speed = 1.9 + Math.random() * 1.4;
-        const moveId = addInterval(() => {
-          y += speed;
-          el.style.top = y + '%';
-          if (y > 95) {
-            clearInterval(moveId);
-            el.remove();
-          }
-        }, 35);
+        const obj = {
+          el,
+          x,
+          y: -10,
+          speed: (isEasy ? 0.45 : 0.65) + Math.random() * 0.4,
+          alive: true,
+        };
+        items.push(obj);
 
         el.addEventListener('pointerdown', (e) => {
           e.preventDefault();
-          clearInterval(moveId);
+          if (!obj.alive) return;
+          obj.alive = false;
           el.remove();
-          if (isBad) {
+          if (kind === 'bad') {
+            combo = 0;
             score = Math.max(0, score - 5);
             window.Jogo.Audio.toggle();
+            spawnFloatText(arena, obj.x, obj.y, 'OPS! -5', true);
           } else {
-            score += 10;
-            window.Jogo.Audio.pop();
+            combo++;
+            const pts = (kind === 'bonus' ? 25 : 10) + (combo >= 3 ? 5 : 0);
+            score += pts;
+            window.Jogo.Audio.note(520 + Math.min(combo, 6) * 65);
             window.Jogo.Effects.sparkles(e.clientX, e.clientY);
+            spawnFloatText(arena, obj.x, obj.y, `+${pts}`, false);
           }
           const sc = body.querySelector('#m-score');
+          const cb = body.querySelector('#m-combo');
           if (sc) sc.textContent = score;
+          if (cb) cb.textContent = combo >= 3 ? `🔥 x${combo}` : '';
         });
       }
 
-      addInterval(spawnItem, 520);
+      function loop() {
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          if (!it.alive) {
+            items.splice(i, 1);
+            continue;
+          }
+          it.y += it.speed;
+          it.el.style.top = it.y + '%';
+          if (it.y > 96) {
+            it.alive = false;
+            it.el.remove();
+            items.splice(i, 1);
+          }
+        }
+        activeRafs.push(requestAnimationFrame(loop));
+      }
+      activeRafs.push(requestAnimationFrame(loop));
+      addInterval(spawnItem, isEasy ? 540 : 420);
       addInterval(() => {
         timeLeft--;
         const tm = body.querySelector('#m-time');
+        const bar = body.querySelector('#m-bar');
         if (tm) tm.textContent = timeLeft + 's';
+        if (bar) bar.style.width = Math.max(0, (timeLeft / totalSec) * 100) + '%';
         if (timeLeft <= 0) finish(score);
       }, 1000);
     },
 
-    /* ===== ENGINE 4: TOCA RÁPIDO / ACERTE O ALVO ===== */
+    /* ===== ENGINE 4: TOCA RÁPIDO COM BÔNUS 👑 E COMBO 🔥 ===== */
     runWhack(body, g, finish) {
+      const isEasy = window.Jogo.State.data.arcadeDifficulty === 'facil';
       let score = 0;
-      let timeLeft = 14;
+      let combo = 0;
+      const totalSec = isEasy ? 16 : 14;
+      let timeLeft = totalSec;
       let activeIdx = -1;
-      let isDecoy = false;
+      let activeKind = 'good';
 
       body.innerHTML = `
         <div class="mini-hud">
-          <span>Toque só em <strong>${g.target}</strong>!</span>
+          <span>Acerte <strong>${g.target}</strong> ou <strong>👑</strong>!</span>
           <span>⭐ <strong id="w-score">0</strong> • ⏱️ <strong id="w-time">${timeLeft}s</strong></span>
         </div>
-        <div class="whack-grid">
+        <div class="timer-bar-wrap"><div class="timer-bar-fill" id="w-bar" style="width:100%;"></div></div>
+        <div class="whack-grid" id="whack-grid">
           ${Array.from({ length: 9 }, (_, i) => `<button class="whack-hole" data-hole="${i}"></button>`).join('')}
         </div>
       `;
 
       const holes = Array.from(body.querySelectorAll('.whack-hole'));
       function popNext() {
-        holes.forEach((h) => (h.textContent = ''));
+        holes.forEach((h) => {
+          h.textContent = '';
+          h.classList.remove('pop-in', 'bonus-hole');
+        });
         activeIdx = Math.floor(Math.random() * 9);
-        isDecoy = Math.random() < 0.24;
-        holes[activeIdx].textContent = isDecoy ? g.decoy : g.target;
+        const r = Math.random();
+        activeKind = r < 0.16 ? 'bonus' : r < 0.34 ? 'decoy' : 'good';
+        holes[activeIdx].textContent =
+          activeKind === 'bonus' ? '👑' : activeKind === 'decoy' ? g.decoy : g.target;
+        holes[activeIdx].classList.add('pop-in');
+        if (activeKind === 'bonus') holes[activeIdx].classList.add('bonus-hole');
       }
 
       holes.forEach((h, idx) => {
@@ -594,12 +716,17 @@ window.Jogo.Views = window.Jogo.Views || {};
           if (idx !== activeIdx || !h.textContent) return;
           h.textContent = '';
           activeIdx = -1;
-          if (isDecoy) {
+          if (activeKind === 'decoy') {
+            combo = 0;
             score = Math.max(0, score - 5);
             window.Jogo.Audio.toggle();
+            h.classList.add('shake-once');
+            addTimeout(() => h.classList.remove('shake-once'), 300);
           } else {
-            score += 15;
-            window.Jogo.Audio.pop();
+            combo++;
+            const pts = activeKind === 'bonus' ? 30 : 15;
+            score += pts;
+            window.Jogo.Audio.note(520 + Math.min(combo, 6) * 70);
             window.Jogo.Effects.sparkles(e.clientX, e.clientY);
           }
           body.querySelector('#w-score').textContent = score;
@@ -607,17 +734,21 @@ window.Jogo.Views = window.Jogo.Views || {};
       });
 
       popNext();
-      addInterval(popNext, 820);
+      addInterval(popNext, isEasy ? 920 : 720);
       addInterval(() => {
         timeLeft--;
         body.querySelector('#w-time').textContent = timeLeft + 's';
+        const bar = body.querySelector('#w-bar');
+        if (bar) bar.style.width = Math.max(0, (timeLeft / totalSec) * 100) + '%';
         if (timeLeft <= 0) finish(score);
       }, 1000);
     },
 
-    /* ===== ENGINE 5: MEMÓRIA ===== */
+    /* ===== ENGINE 5: MEMÓRIA (4x2 no Fácil, 4x3 no Normal!) ===== */
     runMemory(body, g, finish) {
-      const deck = shuffle([...g.pairs, ...g.pairs]).map((emoji, idx) => ({
+      const isEasy = window.Jogo.State.data.arcadeDifficulty === 'facil';
+      const chosenPairs = isEasy ? g.pairs.slice(0, 4) : g.pairs;
+      const deck = shuffle([...chosenPairs, ...chosenPairs]).map((emoji, idx) => ({
         idx,
         emoji,
         open: false,
@@ -663,8 +794,8 @@ window.Jogo.Views = window.Jogo.Views || {};
                 window.Jogo.Audio.sparkle();
                 draw();
                 if (deck.every((x) => x.matched)) {
-                  const pts = Math.max(40, 180 - moves * 6);
-                  addTimeout(() => finish(pts), 450);
+                  const pts = Math.max(60, 180 - moves * 5);
+                  addTimeout(() => finish(pts), 420);
                 }
               } else {
                 lock = true;
@@ -675,7 +806,7 @@ window.Jogo.Views = window.Jogo.Views || {};
                   c.open = false;
                   lock = false;
                   draw();
-                }, 650);
+                }, 620);
               }
             }
           });
@@ -690,11 +821,12 @@ window.Jogo.Views = window.Jogo.Views || {};
       let userStep = 0;
       let showing = true;
       let round = 0;
+      const maxRounds = window.Jogo.State.data.arcadeDifficulty === 'facil' ? 3 : 5;
 
       body.innerHTML = `
         <div class="mini-hud">
           <span id="simon-status">Olhe a sequência... 👀</span>
-          <span>Nível: <strong id="simon-lvl">1</strong>/4</span>
+          <span>Nível: <strong id="simon-lvl">1</strong>/${maxRounds}</span>
         </div>
         <div class="simon-grid">
           ${g.pads
@@ -723,12 +855,12 @@ window.Jogo.Views = window.Jogo.Views || {};
         showing = true;
         body.querySelector('#simon-status').textContent = 'Preste atenção... 👀';
         seq.forEach((padIdx, i) => {
-          addTimeout(() => flash(padIdx), 550 + i * 560);
+          addTimeout(() => flash(padIdx), 520 + i * 540);
         });
         addTimeout(() => {
           showing = false;
           body.querySelector('#simon-status').textContent = 'Sua vez! Repita! 👆';
-        }, 550 + seq.length * 560);
+        }, 520 + seq.length * 540);
       }
 
       pads.forEach((btn, i) => {
@@ -737,16 +869,16 @@ window.Jogo.Views = window.Jogo.Views || {};
           flash(i);
           if (i !== seq[userStep]) {
             window.Jogo.Audio.toggle();
-            finish(Math.max(10, (round - 1) * 35));
+            finish(Math.max(20, (round - 1) * 40));
             return;
           }
           userStep++;
           if (userStep === seq.length) {
-            if (round >= 4) {
+            if (round >= maxRounds) {
               window.Jogo.Audio.sparkle();
-              addTimeout(() => finish(160), 420);
+              addTimeout(() => finish(160), 400);
             } else {
-              addTimeout(nextRound, 620);
+              addTimeout(nextRound, 600);
             }
           }
         });
@@ -781,11 +913,12 @@ window.Jogo.Views = window.Jogo.Views || {};
             </div>
           `;
           body.querySelectorAll('[data-o]').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
               const em = btn.dataset.o;
               if (em === target[picked.length]) {
                 picked.push(em);
                 window.Jogo.Audio.pop();
+                window.Jogo.Effects.sparkles(e.clientX, e.clientY);
                 if (picked.length === target.length) {
                   score += 35;
                   window.Jogo.Audio.sparkle();
@@ -799,7 +932,9 @@ window.Jogo.Views = window.Jogo.Views || {};
                   draw();
                 }
               } else {
+                btn.classList.add('shake-once');
                 window.Jogo.Audio.toggle();
+                addTimeout(() => btn.classList.remove('shake-once'), 280);
               }
             });
           });
@@ -830,10 +965,11 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
         `;
         body.querySelectorAll('[data-odd]').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
             if (Number(btn.dataset.odd) === oddIdx) {
               score += 30;
               window.Jogo.Audio.sparkle();
+              window.Jogo.Effects.sparkles(e.clientX, e.clientY);
               if (round < total) {
                 round++;
                 nextRound();
@@ -842,7 +978,9 @@ window.Jogo.Views = window.Jogo.Views || {};
               }
             } else {
               score = Math.max(0, score - 5);
+              btn.classList.add('shake-once');
               window.Jogo.Audio.toggle();
+              addTimeout(() => btn.classList.remove('shake-once'), 280);
             }
           });
         });
@@ -866,6 +1004,7 @@ window.Jogo.Views = window.Jogo.Views || {};
             <span>Toque em ordem! Próximo: <strong>${items[nextIdx]}</strong></span>
             <span>${nextIdx}/${items.length}</span>
           </div>
+          <div class="timer-bar-wrap"><div class="timer-bar-fill" style="width:${(nextIdx / items.length) * 100}%;"></div></div>
           <div class="whack-grid">
             ${board
               .map((val) => {
@@ -876,18 +1015,21 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
         `;
         body.querySelectorAll('[data-ord]').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
             if (btn.dataset.ord === items[nextIdx]) {
               nextIdx++;
-              window.Jogo.Audio.pop();
+              window.Jogo.Audio.note(480 + nextIdx * 55);
+              window.Jogo.Effects.sparkles(e.clientX, e.clientY);
               if (nextIdx >= items.length) {
-                finish(Math.max(50, 150 - mistakes * 10));
+                finish(Math.max(60, 150 - mistakes * 10));
               } else {
                 draw();
               }
             } else {
               mistakes++;
+              btn.classList.add('shake-once');
               window.Jogo.Audio.toggle();
+              addTimeout(() => btn.classList.remove('shake-once'), 280);
             }
           });
         });
@@ -902,8 +1044,11 @@ window.Jogo.Views = window.Jogo.Views || {};
       const total = 4;
 
       function nextRound() {
-        const qty = 3 + Math.floor(Math.random() * 8);
+        const maxQty = window.Jogo.State.data.arcadeDifficulty === 'facil' ? 6 : 10;
+        const qty = 2 + Math.floor(Math.random() * maxQty);
         const opts = shuffle([qty, qty + 1, Math.max(1, qty - 1), qty + 2]);
+        let locked = false;
+
         body.innerHTML = `
           <div class="mini-hud">
             <span>Quantos ${g.icon} tem aqui? (${round}/${total})</span>
@@ -915,26 +1060,33 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
         `;
         body.querySelectorAll('[data-cnt]').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            if (locked) return;
+            locked = true;
             if (Number(btn.dataset.cnt) === qty) {
               score += 35;
+              btn.classList.add('quiz-correct');
               window.Jogo.Audio.sparkle();
+              window.Jogo.Effects.sparkles(e.clientX, e.clientY);
+            } else {
+              btn.classList.add('quiz-wrong');
+              window.Jogo.Audio.toggle();
+            }
+            addTimeout(() => {
               if (round < total) {
                 round++;
                 nextRound();
               } else {
                 finish(score);
               }
-            } else {
-              window.Jogo.Audio.toggle();
-            }
+            }, 520);
           });
         });
       }
       nextRound();
     },
 
-    /* ===== ENGINE 11: QUIZ DIVERTIDO ===== */
+    /* ===== ENGINE 11: QUIZ DIVERTIDO COM FEEDBACK VERDE/VERMELHO ===== */
     runQuiz(body, g, finish) {
       let round = 1;
       let score = 0;
@@ -942,6 +1094,7 @@ window.Jogo.Views = window.Jogo.Views || {};
 
       function nextQ() {
         const item = buildQuizQuestion(g.topic);
+        let locked = false;
         body.innerHTML = `
           <div class="mini-hud">
             <span>Pergunta ${round}/${total}</span>
@@ -953,19 +1106,30 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
         `;
         body.querySelectorAll('[data-qopt]').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            if (locked) return;
+            locked = true;
             if (btn.dataset.qopt === item.answer) {
               score += 35;
+              btn.classList.add('quiz-correct');
               window.Jogo.Audio.sparkle();
+              window.Jogo.Effects.sparkles(e.clientX, e.clientY);
             } else {
+              btn.classList.add('quiz-wrong');
+              const rightBtn = Array.from(body.querySelectorAll('[data-qopt]')).find(
+                (b) => b.dataset.qopt === item.answer
+              );
+              if (rightBtn) rightBtn.classList.add('quiz-correct');
               window.Jogo.Audio.toggle();
             }
-            if (round < total) {
-              round++;
-              nextQ();
-            } else {
-              finish(score);
-            }
+            addTimeout(() => {
+              if (round < total) {
+                round++;
+                nextQ();
+              } else {
+                finish(score);
+              }
+            }, 700);
           });
         });
       }

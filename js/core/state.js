@@ -38,6 +38,9 @@ window.Jogo = window.Jogo || {};
       missionsDone: 0,
       activeMissionId: null,
       speeches: {}, // { charId: { text, until } }
+      arcadeScores: {}, // { gameId: { best, stars } }
+      arcadeFavorites: [],
+      arcadeDifficulty: 'facil', // 'facil' | 'normal'
     };
   }
 
@@ -72,6 +75,9 @@ window.Jogo = window.Jogo || {};
       if (saved.weather) base.weather = saved.weather;
       if (saved.selectedCharId) base.selectedCharId = saved.selectedCharId;
       if (typeof saved.missionsDone === 'number') base.missionsDone = saved.missionsDone;
+      if (saved.arcadeScores && typeof saved.arcadeScores === 'object') base.arcadeScores = saved.arcadeScores;
+      if (Array.isArray(saved.arcadeFavorites)) base.arcadeFavorites = saved.arcadeFavorites;
+      if (saved.arcadeDifficulty) base.arcadeDifficulty = saved.arcadeDifficulty;
       return base;
     } catch (e) {
       return createInitialState();
@@ -96,6 +102,9 @@ window.Jogo = window.Jogo || {};
           weather: this.data.weather,
           selectedCharId: this.data.selectedCharId,
           missionsDone: this.data.missionsDone,
+          arcadeScores: this.data.arcadeScores,
+          arcadeFavorites: this.data.arcadeFavorites,
+          arcadeDifficulty: this.data.arcadeDifficulty,
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {}
@@ -280,6 +289,26 @@ window.Jogo = window.Jogo || {};
 
     applyLook(char, look) {
       char.outfit = Object.assign({ topPattern: 'liso', dressPattern: 'liso' }, clone(look.outfit));
+      this.save();
+    },
+
+    recordArcadeScore(gameId, score) {
+      const stars = score >= 120 ? 3 : score >= 70 ? 2 : score > 0 ? 1 : 0;
+      const cur = this.data.arcadeScores[gameId] || { best: 0, stars: 0 };
+      this.data.arcadeScores[gameId] = {
+        best: Math.max(cur.best, score),
+        stars: Math.max(cur.stars, stars),
+      };
+      this.save();
+      return stars;
+    },
+
+    toggleArcadeFavorite(gameId) {
+      const list = this.data.arcadeFavorites || [];
+      const idx = list.indexOf(gameId);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(gameId);
+      this.data.arcadeFavorites = list;
       this.save();
     },
   };

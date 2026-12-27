@@ -1,0 +1,391 @@
+/* Cidade das Roupas — Estilo principal (feito para crianças de 7 anos: botões grandes, cores alegres e fácil de ler) */
+:root {
+  --bg-sky: #dff4ff;
+  --ink: #2d2645;
+  --ink-soft: #5c5378;
+  --card: #ffffff;
+  --pink: #ff5e9c;
+  --purple: #7c4dff;
+  --yellow: #ffd166;
+  --teal: #2ec4b6;
+  --blue: #3b8edb;
+  --orange: #ff9f1c;
+  --red: #e63946;
+  --shadow: 0 8px 0 rgba(45, 38, 69, 0.12), 0 14px 28px rgba(45, 38, 69, 0.14);
+  --shadow-sm: 0 4px 0 rgba(45, 38, 69, 0.14);
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --dock-height: 112px;
+  --topbar-height: 70px;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Fredoka", "Nunito", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg-sky);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* ===== Barra Superior ===== */
+.topbar {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 4px solid rgba(124, 77, 255, 0.18);
+  z-index: 30;
+  flex-shrink: 0;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff70a6, #ffb703);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-sm);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.topbar-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+  padding: 4px 12px;
+  background: #f5f1ff;
+  border-radius: 999px;
+}
+
+/* ===== Botões Fofos e Grandes ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 3px solid rgba(45, 38, 69, 0.12);
+  border-radius: 18px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(45, 38, 69, 0.14);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ff70a6, #ff4d8d);
+  color: #fff;
+  border-color: #d62d6c;
+}
+
+.btn-purple {
+  background: linear-gradient(180deg, #9b72ff, #7c4dff);
+  color: #fff;
+  border-color: #5b2fe0;
+}
+
+.btn-teal {
+  background: linear-gradient(180deg, #43d9ca, #2ec4b6);
+  color: #fff;
+  border-color: #1c968b;
+}
+
+.btn-yellow {
+  background: linear-gradient(180deg, #ffe08a, #ffd166);
+  color: var(--ink);
+  border-color: #d99f26;
+}
+
+.btn-icon {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  font-size: 1.25rem;
+}
+
+/* ===== Área Principal ===== */
+.main-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  min-height: 0;
+}
+
+/* ===== Barra Inferior com os 5 Personagens ===== */
+.character-dock {
+  height: var(--dock-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 4px solid rgba(255, 94, 156, 0.22);
+  z-index: 30;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.dock-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 92px;
+  border-radius: 22px;
+  border: 4px solid transparent;
+  background: #f5f2ff;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  padding: 2px 4px 4px;
+  flex-shrink: 0;
+}
+
+.dock-char:hover {
+  transform: translateY(-4px);
+}
+
+.dock-char.selected {
+  border-color: var(--pink);
+  background: #fff0f6;
+  box-shadow: 0 6px 14px rgba(255, 94, 156, 0.28);
+  transform: translateY(-5px);
+}
+
+.dock-char.in-scene::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2ecc71;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.dock-avatar {
+  width: 58px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock-avatar svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dock-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+  max-width: 86px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Toast / Mensagem Alegre ===== */
+.toast {
+  position: fixed;
+  top: calc(var(--topbar-height) + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  background: #2d2645;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 90;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Animações ===== */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounceChar {
+  0%, 100% { transform: scale(1, 1); }
+  40% { transform: scale(1.06, 0.94); }
+  70% { transform: scale(0.96, 1.05); }
+}
+
+.pop-in {
+  animation: popIn 0.28s ease-out both;
+}
+
+.bounce-once {
+  animation: bounceChar 0.35s ease-out;
+}
+
+/* ===== Ajustes para Celular (Mobile Friendly) ===== */
+@media (max-width: 720px) {
+  :root {
+    --topbar-height: 62px;
+    --dock-height: 92px;
+  }
+
+  .topbar {
+    padding: 6px 10px;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar::-webkit-scrollbar,
+  .character-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brand-pill {
+    font-size: 0.92rem;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+
+  .topbar-title {
+    display: none;
+  }
+
+  .btn {
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    border-radius: 14px;
+    gap: 4px;
+  }
+
+  .btn-icon {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    font-size: 1.05rem;
+  }
+
+  .character-dock {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 6px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dock-char {
+    width: 72px;
+    height: 76px;
+    border-radius: 16px;
+    border-width: 3px;
+  }
+
+  .dock-avatar {
+    width: 44px;
+    height: 46px;
+  }
+
+  .dock-name {
+    font-size: 0.72rem;
+    max-width: 66px;
+  }
+
+  .dock-char.in-scene::after {
+    width: 18px;
+    height: 18px;
+    font-size: 0.72rem;
+  }
+
+  .toast {
+    max-width: calc(100vw - 24px);
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    text-align: center;
+  }
+}

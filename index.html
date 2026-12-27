@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff5e9c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cidade Roupas" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Cidade das Roupas — Alice, Rafaela, Felipe, Isabela e Melissa</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/scenes.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-pill">✨ Cidade das Roupas</div>
+        <span class="topbar-title" id="topbar-title">🗺️ Cidade</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn btn-teal" id="btn-nav-map">🗺️ Cidade</button>
+        <button class="btn btn-primary" id="btn-nav-wardrobe">👗 Depósito</button>
+        <button class="btn btn-purple" id="btn-nav-creator">🎨 Criar</button>
+        <button class="btn btn-yellow btn-icon" id="btn-time-toggle" title="Mudar dia / tarde / noite">☀️</button>
+        <button class="btn btn-icon" id="btn-sound-toggle" title="Ligar ou desligar som">🔊</button>
+      </div>
+    </header>
+
+    <main class="main-stage" id="main-stage"></main>
+
+    <footer class="character-dock" id="character-dock" aria-label="Os 5 personagens"></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Catálogos fáceis de editar -->
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/clothes.js"></script>
+  <script src="js/data/places.js"></script>
+
+  <!-- Núcleo do jogo -->
+  <script src="js/core/state.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/effects.js"></script>
+  <script src="js/core/renderer.js"></script>
+
+  <!-- Telas -->
+  <script src="js/views/cityMap.js"></script>
+  <script src="js/views/sceneView.js"></script>
+  <script src="js/views/wardrobeView.js"></script>
+  <script src="js/views/creatorView.js"></script>
+
+  <!-- Inicializador -->
+  <script src="js/app.js"></script>
+</body>
+</html>

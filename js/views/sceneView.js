@@ -42,44 +42,52 @@ window.Jogo.Views = window.Jogo.Views || {};
           <stop offset="100%" stop-color="${sky2}"/>
         </linearGradient>
       </defs>`;
+    const baseboard = `<rect y="454" width="1200" height="14" fill="#FFF8EE" stroke="#2B2438" stroke-width="3.5"/>`;
 
     switch (place.theme) {
       case 'casa1':
         return `${baseWindow}
           <rect width="1200" height="700" fill="${wall}"/>
           <rect y="460" width="1200" height="240" fill="${floor}"/>
-          <rect x="440" y="90" width="320" height="200" rx="22" fill="url(#winSky)" stroke="#FFFFFF" stroke-width="14"/>
-          <line x1="600" y1="90" x2="600" y2="290" stroke="#FFFFFF" stroke-width="10"/>
-          <rect x="130" y="340" width="290" height="145" rx="34" fill="#FF7EB6" stroke="#E0528E" stroke-width="8"/>
-          <rect x="120" y="395" width="310" height="90" rx="26" fill="#FF9FC7" stroke="#E0528E" stroke-width="6"/>
-          <ellipse cx="600" cy="575" rx="320" ry="70" fill="#FFFFFF" opacity="0.65"/>
-          <circle cx="960" cy="170" r="46" fill="#FFF3B0" stroke="#FFD166" stroke-width="8"/>
-          <text x="960" y="185" text-anchor="middle" font-size="44">🌸</text>
-          <text x="930" y="455" font-size="92">🪴</text>`;
+          ${baseboard}
+          <rect x="440" y="90" width="320" height="200" rx="20" fill="url(#winSky)" stroke="#2B2438" stroke-width="6"/>
+          <rect x="448" y="98" width="304" height="184" rx="14" fill="none" stroke="#FFF8EE" stroke-width="8"/>
+          <line x1="600" y1="94" x2="600" y2="286" stroke="#2B2438" stroke-width="5"/>
+          <rect x="130" y="340" width="290" height="135" rx="30" fill="#F25C78" stroke="#2B2438" stroke-width="6"/>
+          <rect x="120" y="395" width="310" height="82" rx="22" fill="#FF8CA3" stroke="#2B2438" stroke-width="5"/>
+          <ellipse cx="600" cy="580" rx="320" ry="68" fill="#FFF8EE" stroke="#2B2438" stroke-width="4" opacity="0.9"/>
+          <rect x="900" y="130" width="120" height="110" rx="14" fill="#FFF8EE" stroke="#2B2438" stroke-width="5"/>
+          <circle cx="960" cy="185" r="24" fill="#F7B731" stroke="#2B2438" stroke-width="4"/>
+          <rect x="926" y="388" width="68" height="72" rx="12" fill="#E76F51" stroke="#2B2438" stroke-width="5"/>
+          <ellipse cx="960" cy="360" rx="46" ry="38" fill="#3DB884" stroke="#2B2438" stroke-width="5"/>`;
 
       case 'casa2':
         return `${baseWindow}
           <rect width="1200" height="700" fill="${wall}"/>
           <rect y="460" width="1200" height="240" fill="${floor}"/>
-          <rect x="450" y="90" width="300" height="190" rx="22" fill="url(#winSky)" stroke="#FFFFFF" stroke-width="14"/>
-          <rect x="110" y="330" width="310" height="155" rx="24" fill="#5CB8FF" stroke="#2E86DE" stroke-width="8"/>
-          <rect x="125" y="318" width="90" height="44" rx="14" fill="#FFFFFF"/>
-          <ellipse cx="610" cy="570" rx="290" ry="62" fill="#FFD166" opacity="0.7"/>
-          <text x="610" y="590" text-anchor="middle" font-size="56">⭐</text>
-          <rect x="860" y="180" width="190" height="260" rx="16" fill="#FFFFFF" stroke="#68AFFF" stroke-width="8"/>
-          <text x="955" y="260" text-anchor="middle" font-size="48">📚</text>
-          <text x="955" y="365" text-anchor="middle" font-size="48">🎮</text>`;
+          ${baseboard}
+          <rect x="450" y="90" width="300" height="190" rx="20" fill="url(#winSky)" stroke="#2B2438" stroke-width="6"/>
+          <line x1="600" y1="90" x2="600" y2="280" stroke="#2B2438" stroke-width="5"/>
+          <rect x="110" y="330" width="310" height="145" rx="20" fill="#4DA6FF" stroke="#2B2438" stroke-width="6"/>
+          <rect x="125" y="316" width="92" height="44" rx="14" fill="#FFF8EE" stroke="#2B2438" stroke-width="5"/>
+          <ellipse cx="610" cy="575" rx="290" ry="62" fill="#F7B731" stroke="#2B2438" stroke-width="4" opacity="0.88"/>
+          <rect x="860" y="185" width="190" height="270" rx="14" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <line x1="860" y1="275" x2="1050" y2="275" stroke="#2B2438" stroke-width="5"/>
+          <line x1="860" y1="365" x2="1050" y2="365" stroke="#2B2438" stroke-width="5"/>
+          <rect x="885" y="220" width="24" height="52" rx="4" fill="#F25C78" stroke="#2B2438" stroke-width="3.5"/>
+          <rect x="915" y="232" width="24" height="40" rx="4" fill="#3DB884" stroke="#2B2438" stroke-width="3.5"/>
+          <rect x="945" y="216" width="24" height="56" rx="4" fill="#7D5FFF" stroke="#2B2438" stroke-width="3.5"/>`;
 
       case 'casa3':
         return `${baseWindow}
           <rect width="1200" height="700" fill="${wall}"/>
           <rect y="460" width="1200" height="240" fill="${floor}"/>
-          <rect x="430" y="85" width="340" height="195" rx="22" fill="url(#winSky)" stroke="#FFFFFF" stroke-width="14"/>
-          <rect x="120" y="290" width="230" height="190" rx="20" fill="#FFFFFF" stroke="#F4A261" stroke-width="8"/>
-          <text x="235" y="395" text-anchor="middle" font-size="68">🧁</text>
-          <rect x="820" y="320" width="250" height="150" rx="20" fill="#FFB703" stroke="#E09100" stroke-width="8"/>
-          <text x="945" y="375" text-anchor="middle" font-size="56">🍽️</text>
-          <text x="600" y="590" text-anchor="middle" font-size="50">🌻 🌻 🌻</text>`;
+          ${baseboard}
+          <rect x="430" y="85" width="340" height="195" rx="20" fill="url(#winSky)" stroke="#2B2438" stroke-width="6"/>
+          <rect x="120" y="290" width="230" height="170" rx="16" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <rect x="150" y="340" width="170" height="90" rx="10" fill="#FFE08A" stroke="#2B2438" stroke-width="4"/>
+          <rect x="820" y="325" width="250" height="140" rx="18" fill="#F7B731" stroke="#2B2438" stroke-width="6"/>
+          <ellipse cx="600" cy="580" rx="300" ry="62" fill="#FFF8EE" stroke="#2B2438" stroke-width="4" opacity="0.85"/>`;
 
       case 'brinquedos':
         return `${baseWindow}

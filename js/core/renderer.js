@@ -461,12 +461,52 @@ window.Jogo = window.Jogo || {};
 
   function renderPet(petId) {
     if (!petId || petId === 'none') return '';
-    const pet = (window.Jogo.Data.PETS || []).find((p) => p.id === petId);
-    if (!pet) return '';
+    const ink = '#2B2438';
+    let petArt = '';
+    if (petId === 'cachorrinho') {
+      petArt = `
+        <ellipse cx="-12" cy="-2" rx="6" ry="11" fill="#8C542B" stroke="${ink}" stroke-width="2" transform="rotate(14 -12 -2)"/>
+        <ellipse cx="12" cy="-2" rx="6" ry="11" fill="#8C542B" stroke="${ink}" stroke-width="2" transform="rotate(-14 12 -2)"/>
+        <ellipse cx="0" cy="14" rx="13" ry="10" fill="#D99B66" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="13" fill="#E3AD7A" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="-4.5" cy="-1" r="2.1" fill="${ink}"/><circle cx="4.5" cy="-1" r="2.1" fill="${ink}"/>
+        <ellipse cx="0" cy="3.5" rx="3" ry="2.2" fill="${ink}"/>`;
+    } else if (petId === 'gatinho') {
+      petArt = `
+        <polygon points="-12,-6 -9,-19 -1,-10" fill="#FFB347" stroke="${ink}" stroke-width="2.2"/>
+        <polygon points="12,-6 9,-19 1,-10" fill="#FFB347" stroke="${ink}" stroke-width="2.2"/>
+        <ellipse cx="0" cy="14" rx="12" ry="10" fill="#FFB347" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="12.5" fill="#FFC46B" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="-4.5" cy="-1" r="2" fill="${ink}"/><circle cx="4.5" cy="-1" r="2" fill="${ink}"/>
+        <polygon points="-2.5,2.5 2.5,2.5 0,5" fill="#F25C78"/>`;
+    } else if (petId === 'coelhinho') {
+      petArt = `
+        <ellipse cx="-5" cy="-18" rx="4.5" ry="12" fill="#FFFFFF" stroke="${ink}" stroke-width="2"/>
+        <ellipse cx="5" cy="-18" rx="4.5" ry="12" fill="#FFFFFF" stroke="${ink}" stroke-width="2"/>
+        <ellipse cx="0" cy="14" rx="12" ry="10" fill="#FFFFFF" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="12.5" fill="#FFFFFF" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="-4.5" cy="-1" r="2" fill="${ink}"/><circle cx="4.5" cy="-1" r="2" fill="${ink}"/>
+        <circle cx="0" cy="3" r="2.2" fill="#FF8FA3"/>`;
+    } else if (petId === 'passarinho') {
+      petArt = `
+        <ellipse cx="0" cy="8" rx="13" ry="11" fill="#4CC9F0" stroke="${ink}" stroke-width="2.2"/>
+        <ellipse cx="0" cy="11" rx="8" ry="6" fill="#FFF8EE"/>
+        <circle cx="-4.5" cy="4" r="2" fill="${ink}"/><circle cx="4.5" cy="4" r="2" fill="${ink}"/>
+        <polygon points="-3,7 3,7 0,11" fill="#F7B731" stroke="${ink}" stroke-width="1.6"/>`;
+    } else if (petId === 'unicornio') {
+      petArt = `
+        <polygon points="-3,-11 0,-24 3,-11" fill="#F7B731" stroke="${ink}" stroke-width="1.8"/>
+        <ellipse cx="0" cy="14" rx="13" ry="10" fill="#F8ECFF" stroke="${ink}" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="12.5" fill="#FFFFFF" stroke="${ink}" stroke-width="2.2"/>
+        <path d="M-8,-10 Q0,-16 8,-8" fill="none" stroke="#F25C78" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="-4.5" cy="0" r="2" fill="${ink}"/><circle cx="4.5" cy="0" r="2" fill="${ink}"/>`;
+    } else {
+      return '';
+    }
     return `
-      <g class="pet-buddy" transform="translate(158, 224)">
-        <ellipse cx="0" cy="24" rx="18" ry="6" fill="rgba(45,38,69,0.16)"/>
-        <text x="0" y="18" text-anchor="middle" font-size="38">${pet.emoji}</text>
+      <g class="pet-buddy" transform="translate(162, 224)">
+        <ellipse cx="0" cy="24" rx="16" ry="5" fill="rgba(43,36,56,0.16)"/>
+        ${petArt}
       </g>`;
   }
 
@@ -492,6 +532,7 @@ window.Jogo = window.Jogo || {};
     const bodyAndClothes = opts.avatarOnly
       ? ''
       : `
+        <ellipse cx="100" cy="251" rx="34" ry="7" fill="rgba(43,36,56,0.16)"/>
         <rect x="91" y="110" width="18" height="20" rx="6" fill="${skin.shade}"/>
         <rect x="73" y="186" width="16" height="54" rx="8" fill="${skin.color}" stroke="${skin.shade}" stroke-width="2"/>
         <rect x="111" y="186" width="16" height="54" rx="8" fill="${skin.color}" stroke="${skin.shade}" stroke-width="2"/>

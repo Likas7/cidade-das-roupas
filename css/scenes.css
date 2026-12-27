@@ -1724,3 +1724,107 @@
   font-size: 0.9rem;
   margin-bottom: 6px;
 }
+
+/* ===== Miniaturas SVG das Roupas, Cozinha Mágica & Labirinto ===== */
+.cloth-thumb-card {
+  min-height: 92px;
+  padding: 8px 6px;
+}
+
+.cloth-thumb-wrap {
+  width: 48px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cloth-thumb-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kitchen-pot-box {
+  background: #fff4cc;
+  border: var(--border);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pot-slots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pot-slot {
+  background: var(--surface);
+  border: 2.5px dashed var(--ink);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.recipe-book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 7px;
+}
+
+.recipe-badge {
+  border: 2px dashed rgba(43, 36, 56, 0.3);
+  border-radius: 12px;
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--paper-warm);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recipe-badge.unlocked {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.maze-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 62px);
+  gap: 7px;
+}
+
+.maze-cell {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  border: var(--border);
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--ink);
+  font-size: 1.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maze-cell.blocked {
+  background: #e9e2d8;
+  cursor: not-allowed;
+}
+
+.maze-arrows {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}

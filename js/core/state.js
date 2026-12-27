@@ -44,6 +44,8 @@ window.Jogo = window.Jogo || {};
       coins: 100,
       unlockedSecrets: [],
       roomDecor: {}, // { placeId: [{ id, emoji, x, y }] }
+      recipesCooked: [],
+      sceneProps: {}, // { cinemaFilm: 0, schoolLesson: 0, sandCastle: 1, houseLamp: {} }
     };
   }
 
@@ -84,6 +86,8 @@ window.Jogo = window.Jogo || {};
       if (typeof saved.coins === 'number') base.coins = saved.coins;
       if (Array.isArray(saved.unlockedSecrets)) base.unlockedSecrets = saved.unlockedSecrets;
       if (saved.roomDecor && typeof saved.roomDecor === 'object') base.roomDecor = saved.roomDecor;
+      if (Array.isArray(saved.recipesCooked)) base.recipesCooked = saved.recipesCooked;
+      if (saved.sceneProps && typeof saved.sceneProps === 'object') base.sceneProps = saved.sceneProps;
       return base;
     } catch (e) {
       return createInitialState();
@@ -114,6 +118,8 @@ window.Jogo = window.Jogo || {};
           coins: this.data.coins,
           unlockedSecrets: this.data.unlockedSecrets,
           roomDecor: this.data.roomDecor,
+          recipesCooked: this.data.recipesCooked,
+          sceneProps: this.data.sceneProps,
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {}
@@ -366,6 +372,24 @@ window.Jogo = window.Jogo || {};
     clearRoomDecor(placeId) {
       this.data.roomDecor[placeId] = [];
       this.save();
+    },
+
+    unlockRecipe(recipeId) {
+      if (!this.data.recipesCooked) this.data.recipesCooked = [];
+      if (recipeId !== 'salada_maluca' && !this.data.recipesCooked.includes(recipeId)) {
+        this.data.recipesCooked.push(recipeId);
+        this.save();
+        return true;
+      }
+      return false;
+    },
+
+    copyOutfitToFriend(fromChar, toCharId) {
+      const target = this.getCharById(toCharId);
+      if (!target || !fromChar) return false;
+      target.outfit = clone(fromChar.outfit);
+      this.save();
+      return true;
     },
   };
 

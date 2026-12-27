@@ -54,11 +54,16 @@ window.Jogo.Views = window.Jogo.Views || {};
         )
         .join('');
 
+      const curColor = char.outfit[meta.colorField] || '#F25C78';
       const itemsHtml = items
         .map((item) => {
           const active = char.outfit[meta.field] === item.id;
+          const thumb = window.Jogo.Renderer.renderItemPreviewSVG
+            ? window.Jogo.Renderer.renderItemPreviewSVG(cat, item.id, curColor)
+            : '';
           return `
-            <button class="option-card ${active ? 'active' : ''}" data-item-id="${item.id}">
+            <button class="option-card cloth-thumb-card ${active ? 'active' : ''}" data-item-id="${item.id}">
+              <span class="cloth-thumb-wrap">${thumb}</span>
               <span>${item.label}</span>
             </button>`;
         })
@@ -127,6 +132,7 @@ window.Jogo.Views = window.Jogo.Views || {};
               <button class="btn btn-yellow" id="btn-surprise">🎲 Surpresa</button>
               <button class="btn btn-primary" id="btn-mission">🏆 Missão (${state.missionsDone})</button>
               <button class="btn btn-teal" id="btn-save-look">⭐ Salvar</button>
+              <button class="btn btn-purple" id="btn-bff-match" title="Vestir outra amiga igualzinho!">👯 Igual</button>
               <button class="btn" id="btn-wardrobe-photo">📸 Foto</button>
             </div>
           </div>
@@ -164,6 +170,20 @@ window.Jogo.Views = window.Jogo.Views || {};
       container.querySelector('#btn-wardrobe-photo').addEventListener('click', () => {
         window.Jogo.Photo.open(`✨ Look de ${char.name}`, [char]);
       });
+
+      const bffBtn = container.querySelector('#btn-bff-match');
+      if (bffBtn) {
+        bffBtn.addEventListener('click', () => {
+          const others = state.characters.filter((c) => c.id !== char.id);
+          if (!others.length) return;
+          const nextFriend = others[Math.floor(Math.random() * others.length)];
+          window.Jogo.State.copyOutfitToFriend(char, nextFriend.id);
+          window.Jogo.Audio.sparkle();
+          window.Jogo.Effects.confetti();
+          app.toast(`👯 ${nextFriend.name} vestiu o mesmo look de ${char.name}!`);
+          app.render();
+        });
+      }
 
       container.querySelector('#btn-mission').addEventListener('click', () => {
         const m = pickRandom(window.Jogo.Data.FASHION_MISSIONS);

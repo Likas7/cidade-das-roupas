@@ -15,6 +15,8 @@ window.Jogo = window.Jogo || {};
     { id: 'gacha_all', emoji: '💎', title: 'Coleção Completa', desc: 'Desbloqueie todos os 6 itens raros', check: (s) => (s.unlockedSecrets || []).length >= 6 },
     { id: 'mission_pro', emoji: '👑', title: 'Rainha das Missões', desc: 'Complete 2 Desafios de Moda', check: (s) => (s.missionsDone || 0) >= 2 },
     { id: 'rich_coins', emoji: '🪙', title: 'Cofre Cheio', desc: 'Junte 150 moedinhas ou mais', check: (s) => (s.coins || 0) >= 150 },
+    { id: 'mini_chef', emoji: '🍳', title: 'Mini Chef', desc: 'Descubra 3 receitas na Cozinha Mágica', check: (s) => (s.recipesCooked || []).length >= 3 },
+    { id: 'master_chef', emoji: '🍰', title: 'Mestre Cuca', desc: 'Descubra 8 receitas na Cozinha Mágica', check: (s) => (s.recipesCooked || []).length >= 8 },
   ];
 
   function openTrophies() {

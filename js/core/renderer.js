@@ -604,5 +604,36 @@ window.Jogo = window.Jogo || {};
       </svg>`;
   }
 
-  window.Jogo.Renderer = { renderCharacterSVG };
+  function renderItemPreviewSVG(cat, itemId, color) {
+    if (!itemId || itemId === 'none') {
+      return `<svg viewBox="0 0 60 60" class="cloth-thumb-svg"><circle cx="30" cy="30" r="18" fill="none" stroke="#B8AFC8" stroke-width="3" stroke-dasharray="4 4"/><line x1="18" y1="18" x2="42" y2="42" stroke="#B8AFC8" stroke-width="3"/></svg>`;
+    }
+    const col = color || '#F25C78';
+    let art = '';
+    let vb = '42 118 116 74';
+    if (cat === 'tops') {
+      art = renderTop(itemId, col, col);
+      vb = '44 120 112 66';
+    } else if (cat === 'bottoms') {
+      art = renderBottom(itemId, col);
+      vb = '48 172 104 70';
+    } else if (cat === 'dresses') {
+      art = renderDress(itemId, col, col);
+      vb = '40 120 120 132';
+    } else if (cat === 'shoes') {
+      art = renderShoes(itemId, col);
+      vb = '58 214 84 42';
+    } else if (cat === 'hats') {
+      art = renderHat(itemId, col);
+      vb = '44 2 112 66';
+    } else if (cat === 'accessories') {
+      const back = renderBackAccessory(itemId, col);
+      const front = renderAccessory(itemId, col);
+      art = `${back}${front}`;
+      vb = back ? '14 100 172 142' : '40 24 120 172';
+    }
+    return `<svg viewBox="${vb}" class="cloth-thumb-svg" xmlns="http://www.w3.org/2000/svg">${art}</svg>`;
+  }
+
+  window.Jogo.Renderer = { renderCharacterSVG, renderItemPreviewSVG };
 })();

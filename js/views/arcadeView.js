@@ -223,7 +223,7 @@ window.Jogo.Views = window.Jogo.Views || {};
         <div class="arcade-hub">
           <div class="arcade-top-card">
             <div class="arcade-mode-row">
-              <span class="arcade-heading">🎮 52 Minijogos • ⭐ ${totalStars}/${maxStars}</span>
+              <span class="arcade-heading">🎮 ${window.Jogo.Data.MINIGAMES.length} Minijogos • ⭐ ${totalStars}/${maxStars}</span>
               <div class="mode-pills">
                 <button class="btn ${this.playerCount === 1 ? 'btn-primary' : ''}" data-pcount="1">👤 1P</button>
                 <button class="btn ${this.playerCount === 2 ? 'btn-primary' : ''}" data-pcount="2">👥 2P</button>
@@ -241,7 +241,7 @@ window.Jogo.Views = window.Jogo.Views || {};
           </div>
 
           <div class="arcade-search-row">
-            <input type="text" id="arcade-search-input" class="arcade-search-input" value="${this.searchQuery}" placeholder="🔍 Buscar entre os 56 jogos (ex.: pet, corrida, velha, sorvete)..." />
+            <input type="text" id="arcade-search-input" class="arcade-search-input" value="${this.searchQuery}" placeholder="🔍 Buscar entre os ${window.Jogo.Data.MINIGAMES.length} jogos (ex.: pet, balão, trilha, corrida, velha)..." />
             <div class="tabs-row arcade-cats">${catsHtml}</div>
           </div>
 
@@ -414,7 +414,7 @@ window.Jogo.Views = window.Jogo.Views || {};
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
               <button class="btn btn-primary" id="btn-replay">🔄 Jogar de novo</button>
               <button class="btn btn-yellow" id="btn-next-random">🎲 Outro jogo</button>
-              <button class="btn btn-teal" id="btn-podium-hub">🎮 52 jogos</button>
+              <button class="btn btn-teal" id="btn-podium-hub">🎮 ${window.Jogo.Data.MINIGAMES.length} jogos</button>
             </div>
           </div>
         </div>
@@ -473,6 +473,8 @@ window.Jogo.Views = window.Jogo.Views || {};
       else if (g.engine === 'count') this.runCount(body, g, finish);
       else if (g.engine === 'tictactoe') this.runTicTacToe(body, g, container, app);
       else if (g.engine === 'treasure') this.runTreasure(body, g, finish);
+      else if (g.engine === 'balloon') this.runBalloon(body, g, finish);
+      else if (g.engine === 'maze') this.runMaze(body, g, finish);
       else this.runQuiz(body, g, finish);
     },
 
@@ -1291,6 +1293,179 @@ window.Jogo.Views = window.Jogo.Views || {};
         });
       }
       draw();
+    },
+
+    /* ===== ENGINE 14: ESTOURA BALÕES / BOLHAS SUBINDO (60fps!) ===== */
+    runBalloon(body, g, finish) {
+      const isEasy = window.Jogo.State.data.arcadeDifficulty === 'facil';
+      let score = 0;
+      const totalSec = isEasy ? 16 : 14;
+      let timeLeft = totalSec;
+      const items = [];
+
+      body.innerHTML = `
+        <div class="mini-hud">
+          <span>Estoure tudo subindo! ⭐ <strong id="b-score">0</strong></span>
+          <span>⏱️ <strong id="b-time">${timeLeft}s</strong></span>
+        </div>
+        <div class="timer-bar-wrap"><div class="timer-bar-fill" id="b-bar" style="width:100%;"></div></div>
+        <div class="catch-arena" id="balloon-arena"></div>
+      `;
+      const arena = body.querySelector('#balloon-arena');
+
+      function spawnBalloon() {
+        const isBonus = Math.random() < 0.18;
+        const el = document.createElement('button');
+        el.className = `falling-item ${isBonus ? 'bonus-glow' : ''}`;
+        el.textContent = isBonus ? g.bonus : pick(g.items);
+        const x = 10 + Math.random() * 78;
+        el.style.left = x + '%';
+        el.style.top = '102%';
+        arena.appendChild(el);
+
+        const obj = {
+          el,
+          x,
+          y: 102,
+          wobble: Math.random() * Math.PI * 2,
+          speed: (isEasy ? 0.48 : 0.68) + Math.random() * 0.35,
+          alive: true,
+        };
+        items.push(obj);
+
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (!obj.alive) return;
+          obj.alive = false;
+          el.remove();
+          const pts = isBonus ? 25 : 12;
+          score += pts;
+          window.Jogo.Audio.pop();
+          window.Jogo.Effects.sparkles(e.clientX, e.clientY);
+          spawnFloatText(arena, obj.x, obj.y, `+${pts}`, false);
+          const sc = body.querySelector('#b-score');
+          if (sc) sc.textContent = score;
+        });
+      }
+
+      function loop() {
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          if (!it.alive) {
+            items.splice(i, 1);
+            continue;
+          }
+          it.y -= it.speed;
+          it.wobble += 0.06;
+          it.el.style.top = it.y + '%';
+          it.el.style.left = Math.max(6, Math.min(90, it.x + Math.sin(it.wobble) * 3)) + '%';
+          if (it.y < -12) {
+            it.alive = false;
+            it.el.remove();
+            items.splice(i, 1);
+          }
+        }
+        activeRafs.push(requestAnimationFrame(loop));
+      }
+
+      activeRafs.push(requestAnimationFrame(loop));
+      addInterval(spawnBalloon, isEasy ? 500 : 390);
+      addInterval(() => {
+        timeLeft--;
+        const tm = body.querySelector('#b-time');
+        const bar = body.querySelector('#b-bar');
+        if (tm) tm.textContent = timeLeft + 's';
+        if (bar) bar.style.width = Math.max(0, (timeLeft / totalSec) * 100) + '%';
+        if (timeLeft <= 0) finish(score);
+      }, 1000);
+    },
+
+    /* ===== ENGINE 15: LABIRINTO / TRILHA 4x4 ===== */
+    runMaze(body, g, finish) {
+      const curChar = this.session.players[this.session.turnIndex].char;
+      let round = 1;
+      const totalRounds = 2;
+      let steps = 0;
+
+      function startStage() {
+        let pos = 0; // canto superior esquerdo (0..15), chegada = 15
+        const layouts = [
+          [5, 6, 9],
+          [1, 6, 10],
+          [4, 9, 13],
+          [2, 5, 11],
+        ];
+        const blocks = pick(layouts);
+
+        function draw() {
+          const cellsHtml = Array.from({ length: 16 }, (_, idx) => {
+            const isPlayer = idx === pos;
+            const isGoal = idx === 15;
+            const isBlock = blocks.includes(idx);
+            let content = '';
+            if (isPlayer) {
+              content = `<span class="arcade-mini-avatar">${window.Jogo.Renderer.renderCharacterSVG(curChar, { avatarOnly: true })}</span>`;
+            } else if (isGoal) {
+              content = g.goal;
+            } else if (isBlock) {
+              content = g.block;
+            }
+            return `<button class="maze-cell ${isBlock ? 'blocked' : ''} ${isGoal ? 'bonus-hole' : ''}" data-mcell="${idx}">${content}</button>`;
+          }).join('');
+
+          body.innerHTML = `
+            <div class="mini-hud">
+              <span>Leve ${curChar.name} até ${g.goal}! (${round}/${totalRounds})</span>
+              <span>Passos: <strong>${steps}</strong></span>
+            </div>
+            <div class="maze-grid">${cellsHtml}</div>
+            <div class="maze-arrows">
+              <button class="btn" data-mdir="-4">⬆️</button>
+              <button class="btn" data-mdir="-1">⬅️</button>
+              <button class="btn" data-mdir="1">➡️</button>
+              <button class="btn" data-mdir="4">⬇️</button>
+            </div>
+          `;
+
+          function tryMove(target) {
+            if (target < 0 || target > 15 || blocks.includes(target)) {
+              window.Jogo.Audio.toggle();
+              return;
+            }
+            const r1 = Math.floor(pos / 4), c1 = pos % 4;
+            const r2 = Math.floor(target / 4), c2 = target % 4;
+            if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+            pos = target;
+            steps++;
+            window.Jogo.Audio.pop();
+            if (pos === 15) {
+              window.Jogo.Audio.sparkle();
+              if (round < totalRounds) {
+                round++;
+                addTimeout(startStage, 350);
+              } else {
+                finish(Math.max(80, 180 - steps * 4));
+              }
+            } else {
+              draw();
+            }
+          }
+
+          body.querySelectorAll('[data-mcell]').forEach((btn) => {
+            btn.addEventListener('click', () => tryMove(Number(btn.dataset.mcell)));
+          });
+          body.querySelectorAll('[data-mdir]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const d = Number(btn.dataset.mdir);
+              if (d === -1 && pos % 4 === 0) return;
+              if (d === 1 && pos % 4 === 3) return;
+              tryMove(pos + d);
+            });
+          });
+        }
+        draw();
+      }
+      startStage();
     },
   };
 

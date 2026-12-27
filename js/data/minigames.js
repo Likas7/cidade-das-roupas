@@ -3,7 +3,7 @@ window.Jogo = window.Jogo || {};
 window.Jogo.Data = window.Jogo.Data || {};
 
 window.Jogo.Data.MINIGAME_CATS = [
-  { id: 'all', label: 'Todos (56)', emoji: '🎮' },
+  { id: 'all', label: 'Todos (60)', emoji: '🎮' },
   { id: 'corrida', label: 'Corrida & Reflexo', emoji: '🏁' },
   { id: 'rapido', label: 'Toque Rápido', emoji: '⚡' },
   { id: 'memoria', label: 'Memória', emoji: '🃏' },
@@ -90,4 +90,10 @@ window.Jogo.Data.MINIGAMES = [
   { id: 'ttt_pets', title: 'Velha dos Pets', emoji: '🐶', cat: 'escola', engine: 'tictactoe', color: '#F4A261', p1Icon: '🐶', p2Icon: '🐱' },
   { id: 'treas_praia', title: 'Tesouro na Praia', emoji: '💎', cat: 'rapido', engine: 'treasure', color: '#4CC9F0', cover: '🏖️', gem: '💎', empty: '🐚' },
   { id: 'treas_casa', title: 'Presente Escondido', emoji: '🎁', cat: 'lojas', engine: 'treasure', color: '#7D5FFF', cover: '📦', gem: '🎁', empty: '🎈' },
+
+  /* ===== 12. BALÕES SUBINDO & LABIRINTO (+4 = 60 MINIJOGOS!) ===== */
+  { id: 'bal_festa', title: 'Balões da Festa', emoji: '🎈', cat: 'rapido', engine: 'balloon', color: '#F25C78', items: ['🎈', '🎉', '🎀'], bonus: '🎁' },
+  { id: 'bal_banho', title: 'Bolhas do Pet Shop', emoji: '🫧', cat: 'rapido', engine: 'balloon', color: '#4CC9F0', items: ['🫧', '💧', '⭐'], bonus: '👑' },
+  { id: 'maze_casa', title: 'Caminho até a Casa', emoji: '🏠', cat: 'escola', engine: 'maze', color: '#3DB884', goal: '🏠', block: '🌧️' },
+  { id: 'maze_castelo', title: 'Trilha do Castelo', emoji: '🏰', cat: 'escola', engine: 'maze', color: '#F7B731', goal: '🏰', block: '🪨' },
 ];

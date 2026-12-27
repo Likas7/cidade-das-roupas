@@ -67,6 +67,27 @@ window.Jogo = window.Jogo || {};
         window.Jogo.Trophies.open();
       });
 
+      const kitchenTopBtn = document.getElementById('btn-nav-kitchen');
+      if (kitchenTopBtn) {
+        kitchenTopBtn.addEventListener('click', () => {
+          closeMenu();
+          window.Jogo.Kitchen.open();
+        });
+      }
+
+      const fsBtn = document.getElementById('btn-fullscreen');
+      if (fsBtn) {
+        fsBtn.addEventListener('click', () => {
+          closeMenu();
+          const docEl = document.documentElement;
+          if (!document.fullscreenElement) {
+            if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+      }
+
       document.getElementById('btn-time-toggle').addEventListener('click', () => {
         const order = ['dia', 'tarde', 'noite'];
         const cur = window.Jogo.State.data.timeOfDay;
@@ -244,7 +265,7 @@ window.Jogo = window.Jogo || {};
       } else if (s.view === 'creator') {
         this.titleEl.textContent = '🎨 Criar';
       } else if (s.view === 'arcade') {
-        this.titleEl.textContent = '🎮 52 Minijogos';
+        this.titleEl.textContent = `🎮 ${window.Jogo.Data.MINIGAMES.length} Minijogos`;
       } else {
         const place = window.Jogo.State.getPlaceById(s.currentPlaceId);
         this.titleEl.textContent = place ? `${place.emoji} ${place.name}` : 'Cidade';

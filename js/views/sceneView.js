@@ -91,17 +91,20 @@ window.Jogo.Views = window.Jogo.Views || {};
 
       case 'brinquedos':
         return `${baseWindow}
-          <rect width="1200" height="700" fill="#FFF0D9"/>
-          <rect y="465" width="1200" height="235" fill="#FFD495"/>
-          <rect x="90" y="110" width="1020" height="22" rx="10" fill="#FF9F1C"/>
-          <rect x="90" y="235" width="1020" height="22" rx="10" fill="#2EC4B6"/>
-          <rect x="90" y="360" width="1020" height="22" rx="10" fill="#FF5E9C"/>
-          <text x="190" y="106" font-size="68">🧸</text><text x="410" y="106" font-size="68">🚂</text>
-          <text x="630" y="106" font-size="68">🪁</text><text x="850" y="106" font-size="68">🎁</text>
-          <text x="220" y="230" font-size="68">⚽</text><text x="480" y="230" font-size="68">🪆</text>
-          <text x="740" y="230" font-size="68">🧩</text><text x="960" y="230" font-size="68">🎈</text>
-          <text x="200" y="355" font-size="68">🦄</text><text x="580" y="355" font-size="68">🚗</text>
-          <text x="900" y="355" font-size="68">🤖</text>`;
+          <rect width="1200" height="700" fill="#FFF3DF"/>
+          <rect y="465" width="1200" height="235" fill="#F5CFA0"/>
+          ${baseboard}
+          <rect x="90" y="118" width="1020" height="22" rx="10" fill="#FF9F1C" stroke="#2B2438" stroke-width="5"/>
+          <rect x="90" y="246" width="1020" height="22" rx="10" fill="#3DB884" stroke="#2B2438" stroke-width="5"/>
+          <rect x="90" y="374" width="1020" height="22" rx="10" fill="#F25C78" stroke="#2B2438" stroke-width="5"/>
+          <!-- Brinquedos desenhados em SVG -->
+          <circle cx="210" cy="86" r="28" fill="#D99B66" stroke="#2B2438" stroke-width="4.5"/><circle cx="190" cy="64" r="10" fill="#D99B66" stroke="#2B2438" stroke-width="4"/><circle cx="230" cy="64" r="10" fill="#D99B66" stroke="#2B2438" stroke-width="4"/>
+          <rect x="420" y="62" width="54" height="54" rx="10" fill="#4DA6FF" stroke="#2B2438" stroke-width="4.5"/><text x="447" y="100" text-anchor="middle" font-size="32" font-weight="900" fill="#FFF">A</text>
+          <rect x="484" y="72" width="44" height="44" rx="8" fill="#F7B731" stroke="#2B2438" stroke-width="4.5"/><text x="506" y="104" text-anchor="middle" font-size="26" font-weight="900" fill="#2B2438">B</text>
+          <rect x="780" y="58" width="66" height="58" rx="10" fill="#F25C78" stroke="#2B2438" stroke-width="4.5"/><line x1="813" y1="58" x2="813" y2="116" stroke="#F7B731" stroke-width="8"/>
+          <circle cx="260" cy="212" r="32" fill="#F25C78" stroke="#2B2438" stroke-width="4.5"/><path d="M232,212 Q260,192 288,212" fill="none" stroke="#FFF8EE" stroke-width="5"/>
+          <rect x="550" y="188" width="96" height="56" rx="14" fill="#7D5FFF" stroke="#2B2438" stroke-width="4.5"/><circle cx="574" cy="244" r="12" fill="#2B2438"/><circle cx="624" cy="244" r="12" fill="#2B2438"/>
+          <polygon points="890,244 925,176 960,244" fill="#F7B731" stroke="#2B2438" stroke-width="4.5"/>`;
 
       case 'restaurante':
         return `${baseWindow}
@@ -147,92 +150,138 @@ window.Jogo.Views = window.Jogo.Views || {};
 
       case 'sapatos':
         return `${baseWindow}
-          <rect width="1200" height="700" fill="#FFE8F2"/>
-          <rect y="465" width="1200" height="235" fill="#FFC9E0"/>
-          <rect x="100" y="130" width="1000" height="22" rx="10" fill="#FF70A6"/>
-          <rect x="100" y="275" width="1000" height="22" rx="10" fill="#B388EB"/>
-          <text x="200" y="124" font-size="70">👟</text><text x="440" y="124" font-size="70">👠</text>
-          <text x="680" y="124" font-size="70">🥾</text><text x="920" y="124" font-size="70">🩰</text>
-          <text x="240" y="268" font-size="70">👡</text><text x="580" y="268" font-size="70">🥿</text>
-          <text x="890" y="268" font-size="70">👢</text>
-          <rect x="460" y="385" width="280" height="80" rx="22" fill="#FFFFFF" stroke="#FF70A6" stroke-width="8"/>
-          <text x="600" y="438" text-anchor="middle" font-size="30" font-weight="800" fill="#D63384">PROVAR SAPATOS</text>`;
+          <rect width="1200" height="700" fill="#FFEAF2"/>
+          <rect y="465" width="1200" height="235" fill="#F8C6DA"/>
+          ${baseboard}
+          <rect x="110" y="140" width="980" height="22" rx="10" fill="#F25C78" stroke="#2B2438" stroke-width="5"/>
+          <rect x="110" y="285" width="980" height="22" rx="10" fill="#7D5FFF" stroke="#2B2438" stroke-width="5"/>
+          <!-- Sapatos ilustrados na vitrine -->
+          <path d="M180,138 L188,104 L218,104 L232,124 L256,124 L256,138 Z" fill="#4DA6FF" stroke="#2B2438" stroke-width="4.5"/>
+          <path d="M440,138 L448,96 L478,96 L484,124 L512,124 L512,138 Z" fill="#F7B731" stroke="#2B2438" stroke-width="4.5"/>
+          <path d="M700,138 L710,108 L738,108 L754,126 L776,126 L776,138 Z" fill="#3DB884" stroke="#2B2438" stroke-width="4.5"/>
+          <path d="M930,138 L938,94 L972,94 L976,124 L1002,124 L1002,138 Z" fill="#F25C78" stroke="#2B2438" stroke-width="4.5"/>
+          <ellipse cx="320" cy="276" rx="38" ry="14" fill="#FF8CA3" stroke="#2B2438" stroke-width="4.5"/>
+          <ellipse cx="600" cy="276" rx="38" ry="14" fill="#7D5FFF" stroke="#2B2438" stroke-width="4.5"/>
+          <ellipse cx="880" cy="276" rx="38" ry="14" fill="#F7B731" stroke="#2B2438" stroke-width="4.5"/>
+          <rect x="455" y="385" width="290" height="80" rx="22" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <text x="600" y="436" text-anchor="middle" font-size="28" font-weight="800" fill="#2B2438">TAPETE DE PROVA</text>`;
 
       case 'parque':
         return `${baseWindow}
           <rect width="1200" height="440" fill="url(#winSky)"/>
-          <rect y="420" width="1200" height="280" fill="#74D680"/>
-          <circle cx="960" cy="120" r="55" fill="#FFD166"/>
+          <rect y="420" width="1200" height="280" fill="#76D383" stroke="#2B2438" stroke-width="5"/>
+          <circle cx="960" cy="115" r="52" fill="#F7B731" stroke="#2B2438" stroke-width="5"/>
+          <!-- Árvore ilustrada -->
+          <rect x="835" y="260" width="54" height="175" rx="14" fill="#9C6644" stroke="#2B2438" stroke-width="5.5"/>
+          <circle cx="862" cy="215" r="88" fill="#3DB884" stroke="#2B2438" stroke-width="5.5"/>
+          <circle cx="795" cy="240" r="56" fill="#52B788" stroke="#2B2438" stroke-width="5"/>
+          <circle cx="928" cy="242" r="54" fill="#52B788" stroke="#2B2438" stroke-width="5"/>
           <!-- Balanço -->
           <path d="M180,450 L250,180 L430,180 L500,450" fill="none" stroke="#E76F51" stroke-width="14" stroke-linecap="round"/>
-          <line x1="295" y1="180" x2="295" y2="395" stroke="#8D5524" stroke-width="5"/>
-          <line x1="375" y1="180" x2="375" y2="395" stroke="#8D5524" stroke-width="5"/>
-          <rect x="280" y="392" width="110" height="16" rx="8" fill="#FFD166" stroke="#D99F26" stroke-width="4"/>
-          <text x="820" y="430" font-size="140">🌳</text>
-          <text x="640" y="540" font-size="48">🌷 🌼 🌸 🌼</text>`;
+          <path d="M180,450 L250,180 L430,180 L500,450" fill="none" stroke="#2B2438" stroke-width="4" stroke-linecap="round"/>
+          <line x1="295" y1="180" x2="295" y2="395" stroke="#2B2438" stroke-width="5"/>
+          <line x1="375" y1="180" x2="375" y2="395" stroke="#2B2438" stroke-width="5"/>
+          <rect x="280" y="392" width="110" height="18" rx="9" fill="#F7B731" stroke="#2B2438" stroke-width="4.5"/>
+          <!-- Flores em SVG -->
+          <circle cx="620" cy="520" r="14" fill="#F25C78" stroke="#2B2438" stroke-width="3.5"/><circle cx="620" cy="520" r="5" fill="#F7B731"/>
+          <circle cx="685" cy="545" r="14" fill="#FFF8EE" stroke="#2B2438" stroke-width="3.5"/><circle cx="685" cy="545" r="5" fill="#F7B731"/>
+          <circle cx="755" cy="518" r="14" fill="#7D5FFF" stroke="#2B2438" stroke-width="3.5"/><circle cx="755" cy="518" r="5" fill="#F7B731"/>`;
 
       case 'sorveteria':
         return `${baseWindow}
-          <rect width="1200" height="700" fill="#FFF0F8"/>
-          <rect y="465" width="1200" height="235" fill="#FFD6EC"/>
-          <path d="M0,0 L1200,0 L1200,90 Q1140,120 1080,90 Q1020,120 960,90 Q900,120 840,90 Q780,120 720,90 Q660,120 600,90 Q540,120 480,90 Q420,120 360,90 Q300,120 240,90 Q180,120 120,90 Q60,120 0,90 Z" fill="#FF70A6"/>
-          <rect x="130" y="310" width="460" height="160" rx="22" fill="#FFFFFF" stroke="#FF70A6" stroke-width="8"/>
-          <text x="210" y="395" font-size="68">🍦</text><text x="330" y="395" font-size="68">🍨</text><text x="450" y="395" font-size="68">🍧</text>
-          <rect x="760" y="355" width="240" height="115" rx="22" fill="#9BF6FF" stroke="#48BFE3" stroke-width="8"/>
-          <text x="880" y="350" text-anchor="middle" font-size="54">🧁</text>`;
+          <rect width="1200" height="700" fill="#FFF2F8"/>
+          <rect y="465" width="1200" height="235" fill="#F9CCE2"/>
+          ${baseboard}
+          <path d="M0,0 L1200,0 L1200,88 Q1140,118 1080,88 Q1020,118 960,88 Q900,118 840,88 Q780,118 720,88 Q660,118 600,88 Q540,118 480,88 Q420,118 360,88 Q300,118 240,88 Q180,118 120,88 Q60,118 0,88 Z" fill="#F25C78" stroke="#2B2438" stroke-width="5"/>
+          <rect x="130" y="310" width="460" height="155" rx="22" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <polygon points="225,310 255,310 240,362" fill="#F4A261" stroke="#2B2438" stroke-width="4"/><circle cx="240" cy="294" r="22" fill="#FF8CA3" stroke="#2B2438" stroke-width="4"/>
+          <polygon points="345,310 375,310 360,362" fill="#F4A261" stroke="#2B2438" stroke-width="4"/><circle cx="360" cy="294" r="22" fill="#9BF6FF" stroke="#2B2438" stroke-width="4"/>
+          <polygon points="465,310 495,310 480,362" fill="#F4A261" stroke="#2B2438" stroke-width="4"/><circle cx="480" cy="294" r="22" fill="#F7B731" stroke="#2B2438" stroke-width="4"/>
+          <rect x="760" y="355" width="240" height="110" rx="22" fill="#A8E6FF" stroke="#2B2438" stroke-width="6"/>`;
 
-      case 'praia':
+      case 'praia': {
+        const castleLvl = ((window.Jogo.State.data.sceneProps || {}).sandCastle || 1);
+        const castleTowers = castleLvl >= 2
+          ? `<rect x="235" y="472" width="46" height="58" rx="6" fill="#F4C97A" stroke="#2B2438" stroke-width="4"/><polygon points="230,472 258,442 286,472" fill="#F25C78" stroke="#2B2438" stroke-width="4"/>`
+          : '';
+        const castleTop = castleLvl >= 3
+          ? `<rect x="175" y="492" width="38" height="44" rx="5" fill="#F4C97A" stroke="#2B2438" stroke-width="4"/><rect x="303" y="492" width="38" height="44" rx="5" fill="#F4C97A" stroke="#2B2438" stroke-width="4"/>`
+          : '';
         return `${baseWindow}
           <rect width="1200" height="330" fill="url(#winSky)"/>
-          <rect y="310" width="1200" height="145" fill="#00B4D8"/>
-          <rect y="440" width="1200" height="260" fill="#FFE599"/>
-          <circle cx="200" cy="115" r="56" fill="#FFD166"/>
-          <text x="860" y="455" font-size="140">⛱️</text>
-          <text x="190" y="575" font-size="56">🐚 ⭐ 🦀</text>
-          <text x="540" y="385" font-size="64">⛵</text>`;
+          <rect y="310" width="1200" height="145" fill="#38B6FF" stroke="#2B2438" stroke-width="5"/>
+          <path d="M0,435 Q60,415 120,435 T240,435 T360,435 T480,435 T600,435 T720,435 T840,435 T960,435 T1080,435 T1200,435 L1200,700 L0,700 Z" fill="#FFE29A" stroke="#2B2438" stroke-width="5"/>
+          <circle cx="200" cy="115" r="52" fill="#F7B731" stroke="#2B2438" stroke-width="5"/>
+          <!-- Guarda-sol ilustrado -->
+          <line x1="910" y1="260" x2="885" y2="510" stroke="#2B2438" stroke-width="9" stroke-linecap="round"/>
+          <path d="M740,295 C750,185 1070,185 1080,295 Z" fill="#F25C78" stroke="#2B2438" stroke-width="5.5"/>
+          <path d="M825,295 C835,205 985,205 995,295 Z" fill="#FFF8EE" stroke="#2B2438" stroke-width="4.5"/>
+          <!-- Castelo de areia evolutivo -->
+          <rect x="205" y="516" width="106" height="54" rx="8" fill="#F4C97A" stroke="#2B2438" stroke-width="4.5"/>
+          ${castleTowers}${castleTop}`;
+      }
 
-      case 'escola':
+      case 'escola': {
+        const lessons = [
+          ['A B C  •  1 2 3', '★ Escola Feliz ★'],
+          ['2 + 3 = 5  •  4 + 4 = 8', '★ Matemática Divertida ★'],
+          ['SOL • TERRA • LUA', '★ Viagem no Espaço ★'],
+          ['HORA DE DESENHAR!', '★ Arte & Cores ★'],
+        ];
+        const lIdx = ((window.Jogo.State.data.sceneProps || {}).schoolLesson || 0) % lessons.length;
         return `${baseWindow}
           <rect width="1200" height="700" fill="#FFF8E1"/>
-          <rect y="465" width="1200" height="235" fill="#FDE6A8"/>
-          <rect x="260" y="95" width="680" height="235" rx="18" fill="#2D6A4F" stroke="#B07D62" stroke-width="14"/>
-          <text x="600" y="190" text-anchor="middle" font-size="48" fill="#FFFFFF" font-weight="800">A B C  •  1 2 3</text>
-          <text x="600" y="265" text-anchor="middle" font-size="44" fill="#FFE66D">⭐ Escola Feliz ⭐</text>
-          <rect x="280" y="375" width="220" height="95" rx="14" fill="#E0A96D" stroke="#A66A3A" stroke-width="6"/>
-          <text x="390" y="370" text-anchor="middle" font-size="46">📚</text>`;
+          <rect y="465" width="1200" height="235" fill="#F7DDA0"/>
+          ${baseboard}
+          <rect x="260" y="95" width="680" height="235" rx="18" fill="#2D6A4F" stroke="#2B2438" stroke-width="8"/>
+          <rect x="272" y="107" width="656" height="211" rx="12" fill="none" stroke="#D99B66" stroke-width="8"/>
+          <text x="600" y="192" text-anchor="middle" font-size="46" fill="#FFF8EE" font-weight="800">${lessons[lIdx][0]}</text>
+          <text x="600" y="264" text-anchor="middle" font-size="38" fill="#F7B731" font-weight="700">${lessons[lIdx][1]}</text>
+          <rect x="280" y="375" width="220" height="90" rx="14" fill="#E0A96D" stroke="#2B2438" stroke-width="5.5"/>
+          <rect x="700" y="375" width="220" height="90" rx="14" fill="#E0A96D" stroke="#2B2438" stroke-width="5.5"/>`;
+      }
 
       case 'petshop':
         return `${baseWindow}
           <rect width="1200" height="700" fill="#FFF3E0"/>
-          <rect y="465" width="1200" height="235" fill="#FFE0B2"/>
-          <rect x="140" y="135" width="920" height="190" rx="26" fill="#FFFFFF" stroke="#F4A261" stroke-width="10"/>
-          <text x="270" y="255" font-size="82">🐶</text>
-          <text x="450" y="255" font-size="82">🐱</text>
-          <text x="630" y="255" font-size="82">🐰</text>
-          <text x="810" y="255" font-size="82">🐦</text>
-          <text x="955" y="255" font-size="82">🦄</text>
-          <text x="600" y="105" text-anchor="middle" font-size="44" font-weight="900" fill="#E76F51">🐾 PET SHOP DOS AMIGOS 🐾</text>`;
+          <rect y="465" width="1200" height="235" fill="#F9D8A7"/>
+          ${baseboard}
+          <rect x="140" y="135" width="920" height="190" rx="26" fill="#FFF8EE" stroke="#2B2438" stroke-width="6"/>
+          <ellipse cx="290" cy="275" rx="68" ry="26" fill="#F25C78" stroke="#2B2438" stroke-width="4.5"/>
+          <ellipse cx="600" cy="275" rx="68" ry="26" fill="#4DA6FF" stroke="#2B2438" stroke-width="4.5"/>
+          <ellipse cx="910" cy="275" rx="68" ry="26" fill="#3DB884" stroke="#2B2438" stroke-width="4.5"/>
+          <text x="600" y="104" text-anchor="middle" font-size="42" font-weight="800" fill="#2B2438">PET SHOP DOS AMIGOS</text>`;
 
-      case 'cinema':
+      case 'cinema': {
+        const films = [
+          { bg: '#FFFDF7', title: 'O CASTELO DO UNICÓRNIO', sub: 'Sessão Mágica' },
+          { bg: '#DDF6FF', title: 'AVENTURA NO FUNDO DO MAR', sub: 'Sereias & Golfinhos' },
+          { bg: '#1B224B', title: 'VIAGEM ÀS ESTRELAS', sub: 'Astronautas Corajosos', dark: true },
+          { bg: '#FFF0F6', title: 'O GRANDE SHOW DOS PETS', sub: 'Comédia Fofa' },
+        ];
+        const fIdx = ((window.Jogo.State.data.sceneProps || {}).cinemaFilm || 0) % films.length;
+        const film = films[fIdx];
         return `${baseWindow}
-          <rect width="1200" height="700" fill="#241E4E"/>
-          <rect y="465" width="1200" height="235" fill="#3D2C6D"/>
-          <rect x="180" y="70" width="840" height="285" rx="18" fill="#FFFDF7" stroke="#FFD166" stroke-width="12"/>
-          <text x="600" y="220" text-anchor="middle" font-size="78">🦄 ✨ 🏰 ✨ 🌈</text>
-          <text x="600" y="295" text-anchor="middle" font-size="34" font-weight="800" fill="#5E60CE">SESSÃO PIPOCA!</text>
-          <rect x="260" y="395" width="140" height="90" rx="22" fill="#E63946"/>
-          <rect x="530" y="395" width="140" height="90" rx="22" fill="#E63946"/>
-          <rect x="800" y="395" width="140" height="90" rx="22" fill="#E63946"/>`;
+          <rect width="1200" height="700" fill="#2B244D"/>
+          <rect y="465" width="1200" height="235" fill="#3F336E"/>
+          <rect x="180" y="70" width="840" height="285" rx="18" fill="${film.bg}" stroke="#F7B731" stroke-width="10"/>
+          <text x="600" y="205" text-anchor="middle" font-size="44" font-weight="800" fill="${film.dark ? '#F7B731' : '#2B2438'}">${film.title}</text>
+          <text x="600" y="275" text-anchor="middle" font-size="30" font-weight="700" fill="${film.dark ? '#FFF8EE' : '#7D5FFF'}">${film.sub}</text>
+          <rect x="250" y="392" width="145" height="90" rx="22" fill="#E63946" stroke="#2B2438" stroke-width="5"/>
+          <rect x="528" y="392" width="145" height="90" rx="22" fill="#E63946" stroke="#2B2438" stroke-width="5"/>
+          <rect x="805" y="392" width="145" height="90" rx="22" fill="#E63946" stroke="#2B2438" stroke-width="5"/>`;
+      }
 
       case 'salao':
         return `${baseWindow}
           <rect width="1200" height="700" fill="#F8EDFF"/>
-          <rect y="465" width="1200" height="235" fill="#E7C6FF"/>
-          <ellipse cx="600" cy="220" rx="140" ry="125" fill="#E0F7FF" stroke="#FFD166" stroke-width="14"/>
-          <text x="600" y="238" text-anchor="middle" font-size="70">✨ 💇 ✨</text>
-          <text x="230" y="340" font-size="72">💄</text>
-          <text x="930" y="340" font-size="72">🎀</text>
-          <rect x="510" y="365" width="180" height="105" rx="26" fill="#FF70A6" stroke="#D63384" stroke-width="8"/>`;
+          <rect y="465" width="1200" height="235" fill="#E4C4FA"/>
+          ${baseboard}
+          <ellipse cx="600" cy="220" rx="145" ry="126" fill="#DFF6FF" stroke="#2B2438" stroke-width="6"/>
+          <ellipse cx="600" cy="220" rx="133" ry="114" fill="none" stroke="#F7B731" stroke-width="7"/>
+          <rect x="210" y="325" width="160" height="140" rx="18" fill="#FFF8EE" stroke="#2B2438" stroke-width="5.5"/>
+          <rect x="830" y="325" width="160" height="140" rx="18" fill="#FFF8EE" stroke="#2B2438" stroke-width="5.5"/>
+          <rect x="510" y="365" width="180" height="102" rx="24" fill="#F25C78" stroke="#2B2438" stroke-width="5.5"/>`;
 
       default:
         return `<rect width="1200" height="700" fill="#E8F5FF"/>`;
@@ -305,6 +354,21 @@ window.Jogo.Views = window.Jogo.Views || {};
       }
       if (place.paintable || place.id === 'escola') {
         specialControls += `<button class="item-chip" id="btn-open-draw">🖍️ Desenhar</button>`;
+      }
+      if (place.paintable || place.id === 'restaurante' || place.id === 'sorveteria') {
+        specialControls += `<button class="item-chip" id="btn-open-kitchen">🍳 Cozinhar</button>`;
+      }
+      if (place.id === 'cinema') {
+        specialControls += `<button class="item-chip" id="btn-cinema-film">🎬 Trocar Filme</button>`;
+      }
+      if (place.id === 'escola') {
+        specialControls += `<button class="item-chip" id="btn-school-lesson">📝 Mudar Aula</button>`;
+      }
+      if (place.id === 'praia') {
+        specialControls += `<button class="item-chip" id="btn-sand-castle">🏰 Castelo de Areia</button>`;
+      }
+      if (selectedChar.pet && selectedChar.pet !== 'none') {
+        specialControls += `<button class="item-chip" id="btn-pet-care">🐾 Cuidar do Pet</button>`;
       }
       if (place.clinic) {
         specialControls += `
@@ -518,6 +582,86 @@ window.Jogo.Views = window.Jogo.Views || {};
       const drawBtn = container.querySelector('#btn-open-draw');
       if (drawBtn) {
         drawBtn.addEventListener('click', () => window.Jogo.DrawPad.open());
+      }
+
+      const kitchenBtn = container.querySelector('#btn-open-kitchen');
+      if (kitchenBtn && window.Jogo.Kitchen) {
+        kitchenBtn.addEventListener('click', () => window.Jogo.Kitchen.open());
+      }
+
+      const cinemaBtn = container.querySelector('#btn-cinema-film');
+      if (cinemaBtn) {
+        cinemaBtn.addEventListener('click', () => {
+          const sp = state.sceneProps || {};
+          sp.cinemaFilm = ((sp.cinemaFilm || 0) + 1) % 4;
+          state.sceneProps = sp;
+          window.Jogo.State.save();
+          window.Jogo.Audio.sparkle();
+          app.toast('Novo filme passando no telão! 🎬🍿');
+          app.render();
+        });
+      }
+
+      const lessonBtn = container.querySelector('#btn-school-lesson');
+      if (lessonBtn) {
+        lessonBtn.addEventListener('click', () => {
+          const sp = state.sceneProps || {};
+          sp.schoolLesson = ((sp.schoolLesson || 0) + 1) % 4;
+          state.sceneProps = sp;
+          window.Jogo.State.save();
+          window.Jogo.Audio.pop();
+          app.toast('Nova aula na lousa! 📚');
+          app.render();
+        });
+      }
+
+      const castleBtn = container.querySelector('#btn-sand-castle');
+      if (castleBtn) {
+        castleBtn.addEventListener('click', () => {
+          const sp = state.sceneProps || {};
+          sp.sandCastle = ((sp.sandCastle || 1) % 3) + 1;
+          state.sceneProps = sp;
+          window.Jogo.State.save();
+          window.Jogo.Audio.sparkle();
+          window.Jogo.Effects.sparkles(window.innerWidth * 0.28, window.innerHeight * 0.72);
+          app.toast(`Castelo de areia nível ${sp.sandCastle}! 🏰🏖️`);
+          app.render();
+        });
+      }
+
+      const petCareBtn = container.querySelector('#btn-pet-care');
+      if (petCareBtn) {
+        petCareBtn.addEventListener('click', () => {
+          openSubpanel(`
+            <span style="font-weight:700;">🐾 Cuidar do Pet:</span>
+            <button class="item-chip" id="pet-treat">🦴 Petisco</button>
+            <button class="item-chip" id="pet-bath">🫧 Banho</button>
+            <button class="item-chip" id="pet-play">🎾 Brincar (+5🪙)</button>
+            <button class="item-chip" id="close-subpanel">✕</button>
+          `);
+          subpanel.querySelector('#close-subpanel').addEventListener('click', () => {
+            subpanel.style.display = 'none';
+          });
+          subpanel.querySelector('#pet-treat').addEventListener('click', () => {
+            window.Jogo.Audio.eat();
+            window.Jogo.Effects.hearts();
+            window.Jogo.State.setSpeech(selectedChar.id, 'Meu pet amou o petisco! 🦴💖');
+            app.render();
+          });
+          subpanel.querySelector('#pet-bath').addEventListener('click', () => {
+            window.Jogo.Audio.sparkle();
+            window.Jogo.Effects.sparkles(window.innerWidth / 2, window.innerHeight * 0.6);
+            window.Jogo.State.setSpeech(selectedChar.id, 'Pet cheirosinho de banho! 🫧✨');
+            app.render();
+          });
+          subpanel.querySelector('#pet-play').addEventListener('click', () => {
+            window.Jogo.Audio.boing();
+            window.Jogo.State.addCoins(5);
+            app.updateTopButtons();
+            window.Jogo.State.setSpeech(selectedChar.id, 'Pega a bolinha! +5 🪙');
+            app.render();
+          });
+        });
       }
 
       // Arrastar itens de decoração da casa
